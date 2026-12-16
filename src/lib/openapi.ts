@@ -435,6 +435,7 @@ export function buildOpenApiSpec() {
             id: { type: "string" },
             label: { type: "string" },
             href: { type: "string", format: "uri" },
+            auditHref: { type: "string", format: "uri" },
             category: {
               type: "string",
               enum: ["registry", "directory", "trust", "audit", "governance"],
