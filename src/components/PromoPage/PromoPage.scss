@@ -333,6 +333,14 @@
   }
 }
 
+.guides-heading {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: end;
+  justify-content: space-between;
+  gap: 12px;
+}
+
 .guide-card {
   display: grid;
   grid-template-columns: minmax(0, 1fr) auto;
@@ -457,6 +465,7 @@
   list-style: none;
 }
 
+.guide-docs-badge,
 .project-link {
   display: inline-flex;
   align-items: center;
