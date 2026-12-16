@@ -1,8 +1,27 @@
+import { AjvJsonSchemaValidator } from "@modelcontextprotocol/sdk/validation/ajv";
 import { describe, expect, it, vi } from "vitest";
 
+import { GET as getProduct } from "@/app/api/product/route";
 import { buildOpenApiSpec } from "@/lib/openapi";
 
 describe("OpenAPI spec", () => {
+  it("accepts the product response with and without listing audit links", async () => {
+    const spec = buildOpenApiSpec();
+    const response = spec.paths["/api/product"].get.responses["200"];
+    const schema = {
+      ...response.content["application/json"].schema,
+      components: spec.components,
+    };
+    const validate = new AjvJsonSchemaValidator().getValidator(schema);
+    const result = validate(await getProduct().json());
+
+    expect(result.valid, result.errorMessage).toBe(true);
+    expect(spec.components.schemas.ExternalListing.properties).toHaveProperty(
+      "auditHref",
+      { type: "string", format: "uri" },
+    );
+  });
+
   it("documents the static public and agent-facing contract", () => {
     vi.stubEnv(
       "NEXT_PUBLIC_APP_URL",
