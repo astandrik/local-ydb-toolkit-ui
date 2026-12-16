@@ -104,6 +104,7 @@ describe("read-only promo MCP tools", () => {
       site: "https://local-ydb-toolkit.ydb-qdrant.tech/",
       mcp: "https://local-ydb-toolkit.ydb-qdrant.tech/mcp",
       openapi: "https://local-ydb-toolkit.ydb-qdrant.tech/openapi.json",
+      context7: "https://context7.com/astandrik/local-ydb-toolkit",
       guides: "https://local-ydb-toolkit.ydb-qdrant.tech/guides",
       guidesMarkdown:
         "https://local-ydb-toolkit.ydb-qdrant.tech/guides/index.md",

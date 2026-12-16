@@ -273,9 +273,20 @@ export function PromoPage() {
         </section>
 
         <section id="guides" className="section-grid">
-          <div className="section-heading">
-            <p className="eyebrow">Guides</p>
-            <h2>Answer-first pages for agents and developers</h2>
+          <div className="guides-heading">
+            <div className="section-heading">
+              <p className="eyebrow">Guides</p>
+              <h2>Answer-first pages for agents and developers</h2>
+            </div>
+            <a
+              className="guide-docs-badge"
+              href={PUBLIC_LINKS.context7}
+              target="_blank"
+              rel="noopener noreferrer"
+            >
+              Context7 docs
+              <ArrowRight />
+            </a>
           </div>
           <div className="guide-grid">
             {GUIDE_LINKS.map((guide) => (

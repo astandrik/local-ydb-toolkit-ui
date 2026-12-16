@@ -51,6 +51,14 @@ describe("homepage and external listing pages", () => {
     expect(html).not.toContain('alt="YDB"');
   });
 
+  it("links to the toolkit documentation on Context7 from Guides", () => {
+    const html = renderToStaticMarkup(<PromoPage />);
+    const guides = html.split('<section id="guides"')[1].split("</section>")[0];
+
+    expect(guides).toContain('href="https://context7.com/astandrik/local-ydb-toolkit"');
+    expect(guides).toContain("Context7 docs");
+  });
+
   it("renders declarative topology and pull-progress workflow copy", () => {
     const html = renderToStaticMarkup(<PromoPage />);
 

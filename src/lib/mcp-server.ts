@@ -77,6 +77,7 @@ const toolHandlers: Record<PromoToolName, () => PromoMcpToolResult> = {
           openapi: toPublicUrl("/openapi.json"),
           llms: toPublicUrl("/llms.txt"),
           apiDocs: toPublicUrl("/docs/api"),
+          context7: PUBLIC_LINKS.context7,
           guides: toPublicUrl("/guides"),
           guidesMarkdown: toPublicUrl("/guides/index.md"),
           listings: toPublicUrl("/listings"),

@@ -24,6 +24,17 @@ import {
 import { MCP_REGISTRY_LINKS, PUBLIC_LINKS } from "@/lib/product-data";
 
 describe("agent-readable markdown", () => {
+  it("links to Context7 from the agent documentation indexes", () => {
+    for (const body of [
+      buildLlmsText(),
+      buildLlmsFullText(),
+      buildDevelopersMarkdown(),
+      buildIndexMarkdown(),
+    ]) {
+      expect(body).toContain("[Context7 docs](https://context7.com/astandrik/local-ydb-toolkit)");
+    }
+  });
+
   it("publishes concise llms.txt discovery with canonical agent routes", () => {
     vi.stubEnv(
       "NEXT_PUBLIC_APP_URL",

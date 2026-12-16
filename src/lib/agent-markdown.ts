@@ -113,6 +113,7 @@ ${formatFeaturedListings()}
 - [Developer resources](${toPublicUrl("/developers.md")})
 - [All external listings](${toPublicUrl("/listings.md")})
 - [API docs](${toPublicUrl("/docs/api")})
+- [Context7 docs](${PUBLIC_LINKS.context7})
 - [Webhooks status](${toPublicUrl("/docs/webhooks")})
 - [MCP guide](${toPublicUrl("/mcp.md")})
 - [Auth guide](${toPublicUrl("/auth.md")})
@@ -161,6 +162,7 @@ Reviewed toolkit snapshot: ${TOOLKIT_RELEASE.package} ${TOOLKIT_RELEASE.version}
 - [Agents guide](${toPublicUrl("/agents.md")})
 - [Developer resources](${toPublicUrl("/developers.md")})
 - [API docs](${toPublicUrl("/docs/api")})
+- [Context7 docs](${PUBLIC_LINKS.context7})
 - [Auth guide](${toPublicUrl("/auth.md")})
 - [MCP guide](${toPublicUrl("/mcp.md")})
 - [Security policy](${PUBLIC_LINKS.security})
@@ -311,6 +313,7 @@ Developer resources for local-ydb-toolkit are intentionally public and predictab
 ## Discovery
 
 - [API docs](${toPublicUrl("/docs/api")})
+- [Context7 docs](${PUBLIC_LINKS.context7})
 - [Webhooks status](${toPublicUrl("/docs/webhooks")})
 - [OpenAPI](${toPublicUrl("/openapi.json")})
 - [API OpenAPI alias](${toPublicUrl("/api/openapi.json")})
@@ -442,6 +445,7 @@ local-ydb-toolkit is focused on local database deployment automation for Docker-
 
 - [Agents guide](${toPublicUrl("/agents.md")})
 - [API docs](${toPublicUrl("/docs/api")})
+- [Context7 docs](${PUBLIC_LINKS.context7})
 - [Auth guide](${toPublicUrl("/auth.md")})
 - [MCP guide](${toPublicUrl("/mcp.md")})
 - [Security policy](${PUBLIC_LINKS.security})
