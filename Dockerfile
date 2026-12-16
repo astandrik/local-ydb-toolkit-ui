@@ -1,9 +1,11 @@
-FROM node:22-bookworm-slim AS deps
+FROM node:22.22.3-bookworm-slim@sha256:e21fc383b50d5347dc7a9f1cae45b8f4e2f0d39f7ade28e4eef7d2934522b752 AS base
+
+FROM base AS deps
 WORKDIR /app
 COPY package.json package-lock.json ./
-RUN npm ci
+RUN npm ci --ignore-scripts
 
-FROM node:22-bookworm-slim AS builder
+FROM base AS builder
 WORKDIR /app
 COPY --from=deps /app/node_modules ./node_modules
 COPY . .
@@ -16,7 +18,10 @@ ENV NEXT_TELEMETRY_DISABLED=1
 
 RUN npm run build
 
-FROM node:22-bookworm-slim AS runner
+FROM base AS runner
+ARG VCS_REF
+LABEL org.opencontainers.image.source="https://github.com/astandrik/local-ydb-toolkit-ui" \
+      org.opencontainers.image.revision="$VCS_REF"
 WORKDIR /app
 ENV NODE_ENV=production
 ENV PORT=3000
