@@ -269,6 +269,15 @@ export function PromoPage() {
               View all listings and verification notes
               <ArrowRight />
             </Button>
+            <a
+              className="project-link"
+              href={PUBLIC_LINKS.serverdex}
+              target="_blank"
+              rel="noopener noreferrer"
+            >
+              Local YDB MCP on Serverdex
+              <ArrowRight />
+            </a>
           </div>
         </section>
 

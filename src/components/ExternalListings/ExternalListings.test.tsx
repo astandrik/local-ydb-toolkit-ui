@@ -60,6 +60,18 @@ describe("homepage and external listing pages", () => {
     expect(guides).toContain("Context7 docs");
   });
 
+  it("renders a followed link to Local YDB MCP on Serverdex on the homepage", () => {
+    const html = renderToStaticMarkup(<PromoPage />);
+    const links = html.match(/<a\b[^>]*>.*?<\/a>/gs) ?? [];
+    const serverdex = links.filter((link) =>
+      link.includes('href="https://serverdex.io/server/io-github-astandrik-local-ydb-mcp"'),
+    );
+
+    expect(serverdex).toHaveLength(1);
+    expect(serverdex[0]).toContain("Local YDB MCP on Serverdex");
+    expect(serverdex[0]).not.toMatch(/\b(nofollow|sponsored|ugc)\b/i);
+  });
+
   it("renders declarative topology and pull-progress workflow copy", () => {
     const html = renderToStaticMarkup(<PromoPage />);
 
