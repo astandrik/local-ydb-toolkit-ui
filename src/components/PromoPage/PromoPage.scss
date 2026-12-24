@@ -441,13 +441,18 @@
 .registry-actions {
   display: flex;
   flex-wrap: wrap;
-  align-items: center;
-  gap: 12px;
+
+  .g-button {
+    height: auto;
+  }
 
   .g-button__text {
     display: inline-flex;
     align-items: center;
     gap: 8px;
+    padding-block: 10px;
+    line-height: 16px;
+    white-space: normal;
   }
 }
 

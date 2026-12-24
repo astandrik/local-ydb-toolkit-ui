@@ -63,6 +63,7 @@ export type McpRegistryLink = {
     | "modelscope"
     | "gilde"
     | "mcpindex"
+    | "serverdex"
     | "curated-mcp"
     | "glama"
     | "wmcp"
@@ -344,6 +345,29 @@ export const MCP_REGISTRY_LINKS: McpRegistryLink[] = [
     limitations: [
       "The directory marks its assessment as stale. It has not tested the running server.",
       "Quality and drift labels describe directory observations, not security findings.",
+    ],
+    featured: true,
+    includeInSameAs: true,
+    lastChecked: "2026-12-24",
+  }),
+  reviewedRegistryLink({
+    id: "serverdex",
+    label: "Serverdex",
+    href: PUBLIC_LINKS.serverdex,
+    category: "directory",
+    status: "client setup examples for an earlier release",
+    description: "Local YDB MCP installation examples for desktop clients and coding agents.",
+    sourceType: "automated",
+    accuracy: "stale",
+    purpose: "installation-discovery",
+    userValue: "Compare setup links for Cursor and VS Code with commands for Claude Code and Codex.",
+    confirmedClaims: [
+      "The examples run @astandrik/local-ydb-mcp@0.20.0 with npx and set LOCAL_YDB_MCP_CONTENT_FORMAT to json.",
+      "The page links to the toolkit repository and the Official MCP Registry.",
+    ],
+    limitations: [
+      "The examples pin an older release. npm and the Official MCP Registry already listed 0.21.0 when checked.",
+      "The sample configuration omits the optional LOCAL_YDB_TOOLKIT_CONFIG path.",
     ],
     featured: true,
     includeInSameAs: true,

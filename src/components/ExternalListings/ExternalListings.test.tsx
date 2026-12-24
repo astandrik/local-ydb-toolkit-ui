@@ -60,16 +60,20 @@ describe("homepage and external listing pages", () => {
     expect(guides).toContain("Context7 docs");
   });
 
-  it("renders a followed link to Local YDB MCP on Serverdex on the homepage", () => {
-    const html = renderToStaticMarkup(<PromoPage />);
-    const links = html.match(/<a\b[^>]*>.*?<\/a>/gs) ?? [];
-    const serverdex = links.filter((link) =>
-      link.includes('href="https://serverdex.io/server/io-github-astandrik-local-ydb-mcp"'),
-    );
+  it("shows a single Serverdex card with a followed link on both pages", () => {
+    for (const Page of [PromoPage, ListingsPage]) {
+      const html = renderToStaticMarkup(<Page />);
+      const href = `href="${PUBLIC_LINKS.serverdex}"`;
+      const cards = html.split('data-listing-id="serverdex"');
 
-    expect(serverdex).toHaveLength(1);
-    expect(serverdex[0]).toContain("Local YDB MCP on Serverdex");
-    expect(serverdex[0]).not.toMatch(/\b(nofollow|sponsored|ugc)\b/i);
+      expect(cards).toHaveLength(2);
+      const card = cards[1].split("</article>")[0];
+      expect(card).toContain("<h3>Serverdex</h3>");
+      expect(card).toContain('<time dateTime="2026-12-24">2026-12-24</time>');
+      expect(card).toContain(href);
+      expect(card).not.toMatch(/\b(nofollow|sponsored|ugc)\b/i);
+      expect(html.split(href)).toHaveLength(2);
+    }
   });
 
   it("renders declarative topology and pull-progress workflow copy", () => {
@@ -102,14 +106,15 @@ describe("homepage and external listing pages", () => {
     );
   });
 
-  it("renders exactly three useful featured cards and the full-catalog CTA", () => {
+  it("renders exactly four useful featured cards and the full-catalog CTA", () => {
     const html = renderToStaticMarkup(<PromoPage />);
 
-    expect(html.match(/data-listing-id=/g)).toHaveLength(3);
+    expect(html.match(/data-listing-id=/g)).toHaveLength(4);
     for (const label of [
       "Official MCP Registry",
       "ModelScope MCP Plaza",
       "mcpindex.ai",
+      "Serverdex",
     ]) {
       expect(html).toContain(`>${label}</h3>`);
     }
@@ -128,7 +133,7 @@ describe("homepage and external listing pages", () => {
   it("renders every retained listing exactly once in five purpose groups", () => {
     const html = renderToStaticMarkup(<ListingsPage />);
 
-    expect(html.match(/data-listing-id=/g)).toHaveLength(34);
+    expect(html.match(/data-listing-id=/g)).toHaveLength(35);
     const clawHubCard = html.split('data-listing-id="clawhub"')[1].split("</article>")[0];
     expect(clawHubCard).toContain(`href="${PUBLIC_LINKS.clawHub}"`);
     expect(clawHubCard).toContain(`href="${PUBLIC_LINKS.clawHubAudit}"`);
