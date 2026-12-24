@@ -1,6 +1,6 @@
 import { describe, expect, it } from "vitest";
 
-import clawHubAudit from "@/lib/__fixtures__/clawhub-audit-1.0.2.json";
+import clawHubAudit from "@/lib/__fixtures__/clawhub-audit-1.0.4.json";
 import {
   AGENT_BOUNDARIES,
   GUIDE_LINKS,
@@ -430,7 +430,7 @@ describe("local-ydb-toolkit product data", () => {
       agentrank: "partial",
     });
     expect(new Set(MCP_REGISTRY_LINKS.map(({ lastChecked }) => lastChecked))).toEqual(
-      new Set(["2026-08-21", "2026-09-07", "2026-09-14", "2026-09-28", "2026-10-06", "2026-12-24"]),
+      new Set(["2026-08-21", "2026-09-07", "2026-09-14", "2026-09-28", "2026-12-24"]),
     );
     expect(
       MCP_REGISTRY_LINKS.filter(({ lastChecked }) => lastChecked === "2026-08-21"),
@@ -449,7 +449,7 @@ describe("local-ydb-toolkit product data", () => {
       ["mcp-store", "2026-12-24"],
       ["unyly", "2026-12-24"],
       ["verifymcp", "2026-12-24"],
-      ["clawhub", "2026-10-06"],
+      ["clawhub", "2026-12-24"],
       ["agent-plugins-directory", "2026-09-07"],
       ["tashan", "2026-09-14"],
       ["roninforge", "2026-09-14"],
@@ -583,28 +583,26 @@ describe("local-ydb-toolkit product data", () => {
       purpose: "independent-analysis",
       featured: false,
       includeInSameAs: false,
-      lastChecked: "2026-10-06",
+      lastChecked: "2026-12-24",
     });
-    expect(listing?.confirmedClaims.join(" ")).toContain(`skill version ${clawHubAudit.version}`);
-    expect(listing?.confirmedClaims.join(" ")).toContain("2026-10-06");
-    expect(listing?.confirmedClaims.join(" ")).toContain("clean / benign");
-    expect(listing?.confirmedClaims.join(" ")).toContain("Outcome: Review");
-    expect(listing?.limitations.join(" ")).toContain("card shows Pass");
-    expect(listing?.limitations.join(" ")).toContain("Critical hardcoded-secret finding");
-    expect(listing?.limitations.join(" ")).toContain("does not embed a secret");
     const claims = listing?.confirmedClaims.join(" ");
-    expect(claims).toContain(clawHubAudit.auditTime);
-    expect(claims).toContain(`SkillSpector reports ${clawHubAudit.skillspector.reportedFindings} findings`);
-    expect(claims).toContain(clawHubAudit.skillspector.severity);
-    expect(claims).toContain(clawHubAudit.skillspector.recommendation);
-    expect(claims).toContain(`VirusTotal reports ${clawHubAudit.virustotal.status}`);
-    expect(claims).toContain(`${clawHubAudit.virustotal.malicious} malicious, ${clawHubAudit.virustotal.suspicious} suspicious and ${clawHubAudit.virustotal.undetected} undetected`);
-    expect(listing?.limitations.join(" ")).toContain(`${clawHubAudit.skillspector.exportedFindings} of ${clawHubAudit.skillspector.reportedFindings} reported finding descriptions`);
-    expect(claims).toContain("requires verified root-password rotation");
-    expect(listing?.limitations.join(" ")).not.toContain("does not explicitly require rotating");
-    expect(listing?.limitations.join(" ")).not.toContain("results are absent");
-    expect(listing?.limitations.join(" ")).toContain("not the npm MCP server");
-    expect(listing?.limitations.join(" ")).toContain("not a security certification");
+    const limitations = listing?.limitations.join(" ");
+    const { version, auditTime, decision, reason, outcome, clawscan, skillspector } = clawHubAudit;
+    expect(listing?.auditHref).toBe(clawHubAudit.source);
+    expect(claims).toContain(`skill version ${version}`);
+    expect(claims).toContain("VDisk compaction");
+    expect(claims).toContain(auditTime);
+    expect(claims).toContain(outcome);
+    expect(claims).toContain(`${clawscan.status} with ${clawscan.confidence} confidence`);
+    expect(claims).toContain(`${decision} (${reason})`);
+    expect(claims).toContain(`SkillSpector reports ${skillspector.reportedFindings} findings`);
+    expect(claims).toContain(skillspector.severity);
+    expect(claims).toContain(skillspector.recommendation);
+    expect(limitations).toContain(`${skillspector.fullyInspected} of ${skillspector.totalComponents} components`);
+    expect(limitations).toContain(`${skillspector.exportedFindings} of the ${skillspector.reportedFindings} findings`);
+    expect(limitations).toContain("certificate verification");
+    expect(limitations).toContain("npm MCP server");
+    expect(`${claims} ${limitations}`).not.toMatch(/VirusTotal|clean \/ benign|hardcoded-secret|card shows Pass/);
   });
 
   it.each([
