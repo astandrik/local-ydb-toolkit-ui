@@ -1,6 +1,6 @@
 import { describe, expect, it } from "vitest";
 
-import clawHubAudit from "@/lib/__fixtures__/clawhub-audit-1.0.6.json";
+import clawHubAudit from "@/lib/__fixtures__/clawhub-audit-1.0.7.json";
 import {
   AGENT_BOUNDARIES,
   GUIDE_LINKS,
@@ -620,7 +620,9 @@ describe("local-ydb-toolkit product data", () => {
     expect(skillspector.exportedFindings).toBe(skillspector.reportedFindings);
     expect(skillspector.suppressedFindings).toBe(0);
     expect(limitations).toContain("npm MCP server");
-    expect(`${listing?.status} ${claims} ${limitations}`).not.toMatch(/DO_NOT_INSTALL|8 of 9|1\.0\.5|SkillSpector warnings/);
+    expect(limitations).toContain("VDisk");
+    expect(limitations).toContain("unencrypted HTTP");
+    expect(`${listing?.status} ${claims} ${limitations}`).not.toMatch(/DO_NOT_INSTALL|8 of 9|1\.0\.[56]|SkillSpector warnings/);
     expect(`${claims} ${limitations}`).not.toMatch(/security\.status_not_clean|skips certificate verification|VirusTotal|hardcoded-secret/);
   });
 

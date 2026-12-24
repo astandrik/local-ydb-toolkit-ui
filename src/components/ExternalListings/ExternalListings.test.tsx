@@ -4,7 +4,7 @@ import { describe, expect, it, vi } from "vitest";
 
 import ListingsPage from "@/app/listings/page";
 import { PromoPage } from "@/components/PromoPage/PromoPage";
-import clawHubAudit from "@/lib/__fixtures__/clawhub-audit-1.0.6.json";
+import clawHubAudit from "@/lib/__fixtures__/clawhub-audit-1.0.7.json";
 import { MCP_REGISTRY_LINKS, PUBLIC_LINKS } from "@/lib/product-data";
 
 vi.mock("@/components/AskAI/AskAIPanel", () => ({

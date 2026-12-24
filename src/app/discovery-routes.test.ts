@@ -1,7 +1,7 @@
 import type { MetadataRoute } from "next";
 import { describe, expect, it, vi } from "vitest";
 
-import clawHubAudit from "@/lib/__fixtures__/clawhub-audit-1.0.6.json";
+import clawHubAudit from "@/lib/__fixtures__/clawhub-audit-1.0.7.json";
 import { MCP_REGISTRY_LINKS } from "@/lib/product-data";
 
 describe("agent discovery routes", () => {

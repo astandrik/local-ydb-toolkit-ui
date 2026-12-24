@@ -1,10 +1,10 @@
 {
   "source": "https://clawhub.ai/astandrik/skills/local-ydb/security-audit",
-  "verification": "https://clawhub.ai/api/v1/skills/local-ydb/verify?ownerHandle=astandrik&version=1.0.6",
-  "version": "1.0.6",
-  "artifactSha256": "4dc673cb91811ef73027d4d38518d3ba145b0f86f8a118428460c400e3d06a8c",
-  "sourceFingerprint": "a4995a452c4b9493e92f5cf255ce5ab77c213fbc5232eea008586242d4c4e84c",
-  "auditTime": "2026-12-24 18:31 UTC",
+  "verification": "https://clawhub.ai/api/v1/skills/local-ydb/verify?ownerHandle=astandrik&version=1.0.7",
+  "version": "1.0.7",
+  "artifactSha256": "fd0abad123b64e4ddc265e247e4e33b1c36bab0eaf976f11da0a4a247ab73329",
+  "sourceFingerprint": "8b45becde68367fd1cb081dd375727a55df1d45e64ba0ba2f3da6b786905883f",
+  "auditTime": "2026-12-24 19:47 UTC",
   "outcome": "Pass",
   "decision": "pass",
   "clawscan": {

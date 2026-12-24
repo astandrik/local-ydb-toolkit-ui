@@ -21,7 +21,7 @@ import {
   buildWebhooksMarkdown,
   buildYdbSchemaDdlMcpGuideMarkdown,
 } from "@/lib/agent-markdown";
-import clawHubAudit from "@/lib/__fixtures__/clawhub-audit-1.0.6.json";
+import clawHubAudit from "@/lib/__fixtures__/clawhub-audit-1.0.7.json";
 import { MCP_REGISTRY_LINKS, PUBLIC_LINKS } from "@/lib/product-data";
 
 describe("agent-readable markdown", () => {

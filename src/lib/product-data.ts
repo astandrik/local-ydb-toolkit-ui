@@ -858,13 +858,14 @@ export const MCP_REGISTRY_LINKS: McpRegistryLink[] = [
     purpose: "independent-analysis",
     userValue: "Review the standalone skill before using it with an agent that has Docker or SSH access.",
     confirmedClaims: [
-      "ClawHub lists local-ydb skill version 1.0.6 under astandrik. The verification API returned pass for both 1.0.6 and the latest tag.",
-      "The 2026-12-24 18:31 UTC audit shows Pass. ClawScan rated the skill clean (benign) with high confidence.",
+      "ClawHub lists local-ydb skill version 1.0.7 under astandrik. The verification API returned pass for both 1.0.7 and the latest tag.",
+      "The 2026-12-24 19:47 UTC audit shows Pass. ClawScan rated the skill clean (benign) with high confidence.",
       "SkillSpector 2.13.7 fully inspected 9 of 9 files (100%) and reported 0 findings. It returned SAFE with a risk score of 0 (LOW).",
     ],
     limitations: [
       "This audit covers the ClawHub skill. It does not assess the npm MCP server or a running YDB deployment.",
       "Installing the skill does not update your MCP client. For clients without redirect protection, use the manual viewer check with TLS certificate verification before using real credentials.",
+      "VDisk compaction uses a separate monitoring client. Even a plan can send a password over unencrypted HTTP to a private Docker address. Verify the network and endpoint first.",
     ],
     featured: false,
     includeInSameAs: false,
