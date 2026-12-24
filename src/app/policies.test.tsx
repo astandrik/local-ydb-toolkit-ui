@@ -18,8 +18,10 @@ describe("public policies", () => {
     const html = renderToStaticMarkup(<PrivacyPage />);
 
     expect(html).toContain("Privacy Policy");
-    expect(html).toContain("Effective September 6, 2026");
+    expect(html).toContain("Effective December 24, 2026");
     expect(html).toContain("published by astandrik");
+    expect(html).toContain("Context7");
+    expect(html).toContain("conversation history");
     expect(html).toContain("does not gain implicit access");
     expect(html).toContain("Yandex Metrica, including Webvisor, loads automatically");
     expect(html).toContain("cookies and localStorage");

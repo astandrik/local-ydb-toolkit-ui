@@ -4,6 +4,7 @@ import "@gravity-ui/uikit/styles/fonts.css";
 import "@gravity-ui/uikit/styles/styles.css";
 import "@/styles/globals.scss";
 
+import Context7Chat from "@/app/Context7Chat";
 import YandexMetrika from "@/app/YandexMetrika";
 import { AppHeader } from "@/components/AppHeader/AppHeader";
 import { Footer } from "@/components/Footer/Footer";
@@ -93,6 +94,7 @@ export default function RootLayout({
           <Footer />
         </Providers>
         <YandexMetrika />
+        <Context7Chat />
       </body>
     </html>
   );

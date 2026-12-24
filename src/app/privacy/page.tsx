@@ -13,7 +13,7 @@ export const metadata = getPublicPageMetadata({
 export default function PrivacyPage() {
   return (
     <ContentPage
-      eyebrow="Effective September 6, 2026"
+      eyebrow="Effective December 24, 2026"
       title="Privacy Policy"
       lead="This policy explains what the local-ydb-toolkit project website and public skills-only package do with data. The project is published by astandrik."
       sections={[
@@ -29,6 +29,13 @@ export default function PrivacyPage() {
           body: [
             "Local YDB configuration, command output, schema, and credentials stay on your machine unless you intentionally provide them to an OpenAI product or another service. The project website does not receive prompts or local command output that you submit directly to those services.",
             "Do not paste secrets or sensitive database contents into public GitHub issues. Redact credentials, tokens, private hostnames, and user data before sharing diagnostic material.",
+          ],
+        },
+        {
+          title: "Documentation chat",
+          body: [
+            "Each page loads the chat widget from Context7. When you send a message, the widget sends your conversation history and the toolkit library identifier to Context7 to generate an answer.",
+            "Keep passwords, tokens, private hostnames, and sensitive database contents out of the chat.",
           ],
         },
         {
