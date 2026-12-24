@@ -13,12 +13,12 @@ describe("read-only promo MCP tools", () => {
     });
     expect(result.structuredContent.toolkitRelease).toEqual({
       package: "@astandrik/local-ydb-mcp",
-      version: "0.19.0",
-      toolCount: 39,
-      checkedAt: "2026-10-07",
+      version: "0.20.0",
+      toolCount: 40,
+      checkedAt: "2026-12-24",
     });
     expect(result.content[0]?.text).toContain("Docker-based local-ydb");
-    expect(result.content[0]?.text).toContain("0.19.0 with 39 tools");
+    expect(result.content[0]?.text).toContain("0.20.0 with 40 tools");
   });
 
   it("returns all compatible install options including the repository Agent Plugin", async () => {
@@ -68,8 +68,9 @@ describe("read-only promo MCP tools", () => {
     expect(JSON.stringify(result.structuredContent)).toContain("diagnostics");
     expect(JSON.stringify(result.structuredContent)).toContain("schema");
     expect(workflows.map((workflow) => workflow.id)).toContain("query");
-    expect(tools).toHaveLength(39);
-    expect(new Set(tools)).toHaveProperty("size", 39);
+    expect(tools).toHaveLength(40);
+    expect(new Set(tools)).toHaveProperty("size", 40);
+    expect(workflows.find(({ id }) => id === "storage")?.tools).toContain("local_ydb_compact_vdisk");
     expect(tools).toContain("local_ydb_sql");
     expect(
       workflows.find(({ id }) => id === "bootstrap")?.description,
@@ -166,7 +167,7 @@ describe("read-only promo MCP tools", () => {
           includeInSameAs: true,
           confirmedClaims: expect.any(Array),
           limitations: expect.any(Array),
-          lastChecked: "2026-10-07",
+          lastChecked: "2026-12-24",
           note: expect.any(String),
         }),
         expect.objectContaining({
@@ -190,7 +191,7 @@ describe("read-only promo MCP tools", () => {
         expect.objectContaining({
           id: "verifymcp",
           href: "https://verifymcp.io/servers/astandrik-local-ydb-mcp/astandrik-local-ydb-mcp",
-          lastChecked: "2026-09-07",
+          lastChecked: "2026-12-24",
         }),
         expect.objectContaining({
           id: "agent-plugins-directory",
@@ -200,7 +201,7 @@ describe("read-only promo MCP tools", () => {
         expect.objectContaining({
           id: "gilde",
           accuracy: "partial",
-          lastChecked: "2026-09-28",
+          lastChecked: "2026-12-24",
         }),
         expect.objectContaining({
           id: "skillfoxx",
@@ -210,7 +211,7 @@ describe("read-only promo MCP tools", () => {
         expect.objectContaining({
           id: "mcpnav",
           href: "https://mcpnav.net/server/local-ydb-mcp/",
-          lastChecked: "2026-09-28",
+          lastChecked: "2026-12-24",
         }),
         expect.objectContaining({
           id: "agentrank",

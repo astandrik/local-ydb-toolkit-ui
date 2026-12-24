@@ -207,7 +207,7 @@ export const PROJECTS_USING_LOCAL_YDB: ProjectUsingLocalYdb[] = [
 ];
 
 const MCP_REGISTRY_REVIEW_DATE = "2026-08-21";
-const CURRENT_TOOLKIT_VERSION = "0.19.0";
+const CURRENT_TOOLKIT_VERSION = "0.20.0";
 
 function reviewedRegistryLink(
   link: Omit<McpRegistryLink, "lastChecked" | "note"> & {
@@ -280,7 +280,7 @@ export const MCP_REGISTRY_LINKS: McpRegistryLink[] = [
     ],
     featured: true,
     includeInSameAs: true,
-    lastChecked: "2026-10-07",
+    lastChecked: "2026-12-24",
   }),
   reviewedRegistryLink({
     id: "modelscope",
@@ -315,16 +315,15 @@ export const MCP_REGISTRY_LINKS: McpRegistryLink[] = [
     purpose: "version-metadata",
     userValue: "Inspect a versioned manifest with package integrity and runtime metadata.",
     confirmedClaims: [
-      "The catalog added a 0.18.2 manifest on 2026-09-16 next to the retained 0.16.1 record.",
-      "Its 0.18.2 tarball SHA-256 matches the npm 0.18.2 artifact.",
+      "Gilde lists manifests for 0.19.0 and 0.19.1. The latter records a release date of 2026-11-12.",
+      "The 0.19.1 tarball SHA-256 matches the npm artifact.",
     ],
     limitations: [
-      "Both version manifests expose an empty tools array.",
-      `The retained review records missing 0.17.0, 0.18.0 and 0.18.1 manifests and does not establish coverage of current version ${CURRENT_TOOLKIT_VERSION}; it provides no independent runtime or security audit.`,
+      `The 0.19.1 manifest has an empty tools array and does not establish coverage of current version ${CURRENT_TOOLKIT_VERSION}.`,
     ],
     featured: false,
     includeInSameAs: false,
-    lastChecked: "2026-09-28",
+    lastChecked: "2026-12-24",
   }),
   reviewedRegistryLink({
     id: "mcpindex",
@@ -338,15 +337,16 @@ export const MCP_REGISTRY_LINKS: McpRegistryLink[] = [
     purpose: "change-monitoring",
     userValue: "Check install metadata and whether the public description changed between crawls.",
     confirmedClaims: [
-      "The page shows version 0.17.0 and both LOCAL_YDB_TOOLKIT_CONFIG and LOCAL_YDB_MCP_CONTENT_FORMAT.",
-      "Its semantic screen is dated 2026-07-08.",
+      "The page shows version 0.19.1 and both LOCAL_YDB_TOOLKIT_CONFIG and LOCAL_YDB_MCP_CONTENT_FORMAT.",
+      "The description was screened on 2026-10-13.",
     ],
     limitations: [
-      "The semantic screen does not cover version 0.18.0 or validate runtime behavior.",
+      "The directory marks its assessment as stale. It has not tested the running server.",
       "Quality and drift labels describe directory observations, not security findings.",
     ],
     featured: true,
     includeInSameAs: true,
+    lastChecked: "2026-12-24",
   }),
   reviewedRegistryLink({
     id: "curated-mcp",
@@ -380,13 +380,14 @@ export const MCP_REGISTRY_LINKS: McpRegistryLink[] = [
     purpose: "independent-analysis",
     userValue: "Review a categorized overview of what the server can operate.",
     confirmedClaims: [
-      "The page reflects the 39-tool capability surface and links the canonical Security policy.",
+      "The mirrored README lists 40 tools including local_ydb_compact_vdisk and shows plugin 0.1.10 with MCP 0.20.0.",
     ],
     limitations: [
-      "This is a README-derived mirror without independent runtime or release-version evidence.",
+      "The README describes the release. It does not show which tools Glama has run.",
     ],
     featured: false,
     includeInSameAs: false,
+    lastChecked: "2026-12-24",
   }),
   reviewedRegistryLink({
     id: "wmcp",
@@ -400,13 +401,14 @@ export const MCP_REGISTRY_LINKS: McpRegistryLink[] = [
     purpose: "version-metadata",
     userValue: "See which package version a third-party static analysis actually inspected.",
     confirmedClaims: [
-      "The page analyzes @astandrik/local-ydb-mcp version 0.14.1 and detects one tool.",
+      "The static scan of @astandrik/local-ydb-mcp 0.19.1 detected one tool in the source.",
     ],
     limitations: [
       `Its grade and download count do not describe the current ${CURRENT_TOOLKIT_VERSION} artifact.`,
     ],
     featured: false,
     includeInSameAs: false,
+    lastChecked: "2026-12-24",
   }),
   reviewedRegistryLink({
     id: "mcp-sentinel",
@@ -457,36 +459,38 @@ export const MCP_REGISTRY_LINKS: McpRegistryLink[] = [
     sourceType: "community",
     accuracy: "partial",
     purpose: "installation-discovery",
-    userValue: "Copy an npx client configuration and browse the current tool surface.",
+    userValue: "Check the npx install command and browse the indexed tools.",
     confirmedClaims: [
-      "The page links the canonical repository, uses @astandrik/local-ydb-mcp@latest, and shows modern tool descriptions.",
+      "The page links the canonical repository and uses @astandrik/local-ydb-mcp@latest.",
     ],
     limitations: [
-      "Its headline says 38 tools instead of 39, and the client configuration is incomplete.",
+      "The title lists 39 tools and the summary says 38. The catalog omits local_ydb_compact_vdisk.",
       "The page is not an independent runtime or security check.",
     ],
     featured: false,
     includeInSameAs: false,
+    lastChecked: "2026-12-24",
   }),
   reviewedRegistryLink({
     id: "mcp-toplist",
     label: "MCP Toplist",
     href: PUBLIC_LINKS.mcpToplist,
     category: "directory",
-    status: "stale version history snapshot",
+    status: "registry version history",
     description: "Tracked release history and install metadata for the official server ID.",
     sourceType: "automated",
-    accuracy: "stale",
+    accuracy: "partial",
     purpose: "version-metadata",
-    userValue: "Review the older indexed release sequence for the official server ID.",
+    userValue: "Check publication dates for the official server ID.",
     confirmedClaims: [
-      "The page links the canonical repository and records 11 versions through 0.16.1.",
+      "The page links the canonical repository and lists 0.20.0 as published on 2026-12-23.",
     ],
     limitations: [
-      "Version 0.18.0 is absent; rankings, stars, and counts are volatile directory snapshots.",
+      "The directory has not verified the tool list or operational behavior.",
     ],
     featured: false,
     includeInSameAs: false,
+    lastChecked: "2026-12-24",
   }),
   reviewedRegistryLink({
     id: "claude-code-marketplaces",
@@ -697,13 +701,14 @@ export const MCP_REGISTRY_LINKS: McpRegistryLink[] = [
     purpose: "installation-discovery",
     userValue: "Find the canonical repository and read its install documentation in the directory.",
     confirmedClaims: [
-      "The page identifies the correct repository and mirrors project documentation with a plugin pin at 0.17.0.",
+      "The mirrored README describes 39 tools and plugin 0.1.9 with MCP 0.19.1.",
     ],
     limitations: [
-      "The 0.17.0 pin is stale for release 0.18.0, and the page provides no independent validation.",
+      "The plugin pin predates VDisk compaction. Check the repository for the current package.",
     ],
     featured: false,
     includeInSameAs: false,
+    lastChecked: "2026-12-24",
   }),
   reviewedRegistryLink({
     id: "unyly",
@@ -717,13 +722,14 @@ export const MCP_REGISTRY_LINKS: McpRegistryLink[] = [
     purpose: "installation-discovery",
     userValue: "Review the repository's MCP and Codex installation paths from a client directory.",
     confirmedClaims: [
-      "The page links the canonical repository and mirrors the 39-tool README surface.",
+      "The page links the repository and lists 39 tools and plugin 0.1.9.",
     ],
     limitations: [
-      "Its plugin pin remains at 0.15.4 and the directory labels the entry Not checked.",
+      "The mirrored documentation omits the VDisk compaction tool.",
     ],
     featured: false,
     includeInSameAs: false,
+    lastChecked: "2026-12-24",
   }),
   reviewedRegistryLink({
     id: "manifold",
@@ -786,24 +792,23 @@ export const MCP_REGISTRY_LINKS: McpRegistryLink[] = [
     label: "VerifyMCP",
     href: PUBLIC_LINKS.verifyMcp,
     category: "audit",
-    status: "versioned automated artifact and schema analysis",
+    status: "artifact checked, schema pending",
     description: "Dated third-party analysis of the published npm artifact and MCP schema.",
     sourceType: "automated",
-    accuracy: "stale",
+    accuracy: "partial",
     purpose: "independent-analysis",
     userValue: "Inspect independent provenance and MCP schema checks for the recorded package version.",
     confirmedClaims: [
-      "VerifyMCP reports that it analyzed version 0.18.2 on 2026-09-07 and verified the published npm artifact and source provenance.",
-      "VerifyMCP reports that its bounded automatic MCP schema checks completed for that artifact.",
+      "VerifyMCP reports that it analyzed version 0.20.0 on 2026-12-24 and verified its build provenance.",
     ],
     limitations: [
-      `The retained scan covers 0.18.2; the current toolkit version is ${CURRENT_TOOLKIT_VERSION}.`,
+      "The report still lists 39 tools. VerifyMCP marks the schema capture for 0.20.0 as incomplete.",
       "VerifyMCP is beta and its findings are bounded automatic checks.",
       "The scan does not verify operational safety on a configured Docker/YDB deployment.",
     ],
     featured: false,
     includeInSameAs: false,
-    lastChecked: "2026-09-07",
+    lastChecked: "2026-12-24",
   }),
   reviewedRegistryLink({
     id: "clawhub",
@@ -934,20 +939,20 @@ export const MCP_REGISTRY_LINKS: McpRegistryLink[] = [
     status: "registry-derived install profile",
     description: "Registry-derived directory card with the npm install command and a generic client configuration.",
     sourceType: "automated",
-    accuracy: "partial",
+    accuracy: "stale",
     purpose: "installation-discovery",
-    userValue: "Copy the npx install command and a starting client configuration for the current npm package.",
+    userValue: "Compare client setup examples with the published npm version.",
     confirmedClaims: [
-      "MCPNav shows version 0.18.2, the npx -y @astandrik/local-ydb-mcp command, and links to the canonical repository and website.",
-      "The page states that its server data comes from the public MCP Registry and community sources.",
+      "MCPNav links the repository and provides npx -y @astandrik/local-ydb-mcp for installation.",
+      "The listing uses public MCP Registry data and shows version 0.19.1.",
     ],
     limitations: [
-      "The generic client configuration omits LOCAL_YDB_TOOLKIT_CONFIG, so profile-based tools still need the README configuration step.",
-      "The card shows no crawl date or tool list and provides no independent runtime or security audit.",
+      "The Pin version option selects 0.19.1, which lacks VDisk compaction.",
+      "The example lists LOCAL_YDB_TOOLKIT_CONFIG separately. Set it or supply an absolute configPath.",
     ],
     featured: false,
     includeInSameAs: false,
-    lastChecked: "2026-09-28",
+    lastChecked: "2026-12-24",
   }),
   reviewedRegistryLink({
     id: "agentrank",
@@ -1057,8 +1062,8 @@ export const LOCAL_YDB_PRODUCT = {
 export const TOOLKIT_RELEASE = {
   package: "@astandrik/local-ydb-mcp",
   version: CURRENT_TOOLKIT_VERSION,
-  toolCount: 39,
-  checkedAt: "2026-10-07",
+  toolCount: 40,
+  checkedAt: "2026-12-24",
 } as const;
 
 export const AGENT_BOUNDARIES = {
@@ -1125,9 +1130,9 @@ export const INSTALL_OPTIONS: InstallOption[] = [
     command: `codex plugin marketplace add astandrik/local-ydb-toolkit --ref main
 codex plugin add local-ydb-toolkit@local-ydb-toolkit`,
     configSnippet:
-      "Start a new Codex session after installation. This repository marketplace plugin is separate from the public OpenAI skills-only submission, which has not been published.",
+      "To update an existing installation, run codex plugin marketplace upgrade local-ydb-toolkit. Start a new Codex session after installation. This repository marketplace plugin is separate from the public OpenAI skills-only submission, which has not been published.",
     description:
-      "Install the skill and pinned local stdio MCP server together. Requires Node.js 20.19+ and npm; use an absolute configPath or LOCAL_YDB_TOOLKIT_CONFIG because MCP starts from the plugin root.",
+      `Plugin 0.1.10 bundles the local-ydb skill with MCP ${CURRENT_TOOLKIT_VERSION}. Requires Node.js 20.19+ and npm. Use an absolute configPath or LOCAL_YDB_TOOLKIT_CONFIG because MCP starts from the plugin root.`,
   },
 ];
 
@@ -1216,9 +1221,10 @@ export const WORKFLOWS: Workflow[] = [
     id: "storage",
     title: "Storage",
     description:
-      "Inspect storage placement and leftovers, add or reduce groups while preserving exact one-off node ports, stop on incomplete node definitions, and clean exact reviewed targets only after verification.",
+      "Inspect placement, add groups and verify cleanup targets. Compact LogoBlobs on one VDisk with the reviewed planId and confirm: true. Group reduction preserves exact one-off node ports and stops on incomplete node definitions.",
     tools: [
       "local_ydb_storage_placement",
+      "local_ydb_compact_vdisk",
       "local_ydb_storage_leftovers",
       "local_ydb_add_storage_groups",
       "local_ydb_reduce_storage_groups",

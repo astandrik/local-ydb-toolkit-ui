@@ -45,7 +45,7 @@ describe("homepage and external listing pages", () => {
   it("uses a neutral local target badge instead of the official YDB wordmark", () => {
     const html = renderToStaticMarkup(<PromoPage />);
 
-    expect(html).toContain("0.19.0 · 39 tools");
+    expect(html).toContain("0.20.0 · 40 tools");
     expect(html).toContain("Local YDB target");
     expect(html).toContain("Docker target stays on your machine");
     expect(html).not.toContain("/assets/ydb-icon.svg");
@@ -65,6 +65,7 @@ describe("homepage and external listing pages", () => {
 
     expect(html).toContain("dynamicNodeCount");
     expect(html).toContain("one-off nodes");
+    expect(html).toContain("local_ydb_compact_vdisk");
     expect(html).toContain("0-99 while running");
     expect(html).toContain("not byte progress");
   });
@@ -81,6 +82,7 @@ describe("homepage and external listing pages", () => {
       "codex plugin marketplace add astandrik/local-ydb-toolkit --ref main\n" +
         "codex plugin add local-ydb-toolkit@local-ydb-toolkit",
     );
+    expect(html).toContain("0.1.10");
     expect(html).toContain("Node.js 20.19+");
     expect(html).toContain("absolute configPath");
     expect(html).not.toContain(
@@ -149,7 +151,7 @@ describe("homepage and external listing pages", () => {
       ["gilde", "skillfoxx", "mcpnav", "agentrank"].includes(id),
     )) {
       const card = html.split(`data-listing-id="${listing.id}"`)[1].split("</article>")[0];
-      expect(card).toContain('<time dateTime="2026-09-28">2026-09-28</time>');
+      expect(card).toContain(`<time dateTime="${listing.lastChecked}">${listing.lastChecked}</time>`);
       for (const text of [...listing.confirmedClaims, ...listing.limitations]) {
         expect(card).toContain(text);
       }

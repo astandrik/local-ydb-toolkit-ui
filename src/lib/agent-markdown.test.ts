@@ -56,7 +56,7 @@ describe("agent-readable markdown", () => {
     expect(body).toContain("/docs/webhooks");
     expect(body).toContain("/guides");
     expect(body).toContain("@astandrik/local-ydb-mcp@latest");
-    expect(body).toContain("0.19.0, 39 tools");
+    expect(body).toContain("0.20.0, 40 tools");
     expect(body).toContain(`[Security policy](${PUBLIC_LINKS.security})`);
     expect(body).toContain("confirm: true");
     expect(body).toContain("## Featured external listings");
@@ -73,7 +73,7 @@ describe("agent-readable markdown", () => {
     expect(body).toContain("Limitations:");
     expect(body).toContain("Checked: 2026-08-21");
     expect(body).toContain("Tools section is empty");
-    expect(body).toContain("semantic screen is dated 2026-07-08");
+    expect(body).toContain("description was screened on 2026-10-13");
     expect(body).toContain("not security attestations");
     expect(body).toContain("/listings.md");
     expect(body).not.toContain("claim available");
@@ -88,6 +88,8 @@ describe("agent-readable markdown", () => {
     expect(body).toContain("Use local-ydb-toolkit");
     expect(body).toContain("Use ydb/ydb-mcp");
     expect(body).toContain("local_ydb_sql");
+    expect(body).toContain("local_ydb_compact_vdisk");
+    expect(body).toContain("planId");
     expect(body).toContain("plan-first");
     expect(body).toContain("remote promo MCP is read-only");
     expect(body).toContain("[Auth guide]");
@@ -217,7 +219,7 @@ describe("agent-readable markdown", () => {
       ["gilde", "skillfoxx", "mcpnav", "agentrank"].includes(id),
     )) {
       const card = body.split(`### [${listing.label}](${listing.href})`)[1].split("\n### ")[0];
-      expect(card).toContain("Checked: 2026-09-28");
+      expect(card).toContain(`Checked: ${listing.lastChecked}`);
       for (const text of [...listing.confirmedClaims, ...listing.limitations]) {
         expect(card).toContain(text);
       }

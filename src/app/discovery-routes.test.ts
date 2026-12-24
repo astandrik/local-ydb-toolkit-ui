@@ -222,9 +222,9 @@ describe("agent discovery routes", () => {
 
     expect(body.toolkitRelease).toEqual({
       package: "@astandrik/local-ydb-mcp",
-      version: "0.19.0",
-      toolCount: 39,
-      checkedAt: "2026-10-07",
+      version: "0.20.0",
+      toolCount: 40,
+      checkedAt: "2026-12-24",
     });
     expect(body.links.security).toBe(
       "https://github.com/astandrik/local-ydb-toolkit/security/policy",
@@ -283,7 +283,7 @@ describe("agent discovery routes", () => {
           id: "verifymcp",
           href: "https://verifymcp.io/servers/astandrik-local-ydb-mcp/astandrik-local-ydb-mcp",
           purpose: "independent-analysis",
-          lastChecked: "2026-09-07",
+          lastChecked: "2026-12-24",
         }),
         expect.objectContaining({
           id: "agent-plugins-directory",

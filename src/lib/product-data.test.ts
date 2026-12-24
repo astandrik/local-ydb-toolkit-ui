@@ -18,7 +18,7 @@ import {
   getInstallOption,
 } from "@/lib/product-data";
 
-const TOOLKIT_0_18_2_TOOLS = [
+const TOOLKIT_0_20_0_TOOLS = [
   "local_ydb_inventory",
   "local_ydb_database_status",
   "local_ydb_healthcheck",
@@ -34,6 +34,7 @@ const TOOLKIT_0_18_2_TOOLS = [
   "local_ydb_graphshard_check",
   "local_ydb_auth_check",
   "local_ydb_storage_placement",
+  "local_ydb_compact_vdisk",
   "local_ydb_add_storage_groups",
   "local_ydb_reduce_storage_groups",
   "local_ydb_storage_leftovers",
@@ -73,9 +74,9 @@ describe("local-ydb-toolkit product data", () => {
   it("publishes the reviewed toolkit release snapshot", () => {
     expect(TOOLKIT_RELEASE).toEqual({
       package: "@astandrik/local-ydb-mcp",
-      version: "0.19.0",
-      toolCount: 39,
-      checkedAt: "2026-10-07",
+      version: "0.20.0",
+      toolCount: 40,
+      checkedAt: "2026-12-24",
     });
   });
 
@@ -131,10 +132,13 @@ describe("local-ydb-toolkit product data", () => {
       "codex plugin marketplace add astandrik/local-ydb-toolkit --ref main\n" +
         "codex plugin add local-ydb-toolkit@local-ydb-toolkit",
     );
+    expect(plugin.description).toContain("0.1.10");
+    expect(plugin.description).toContain(TOOLKIT_RELEASE.version);
     expect(plugin.description).toContain("Node.js 20.19+");
     expect(plugin.description).toContain("absolute configPath");
     expect(plugin.description).toContain("LOCAL_YDB_TOOLKIT_CONFIG");
     expect(plugin.description).toContain("plugin root");
+    expect(plugin.configSnippet).toContain("codex plugin marketplace upgrade local-ydb-toolkit");
     expect(plugin.configSnippet).toContain("new Codex session");
     expect(plugin.configSnippet).toContain("has not been published");
     expect(`${plugin.description} ${plugin.configSnippet}`).not.toContain(
@@ -181,6 +185,8 @@ describe("local-ydb-toolkit product data", () => {
     expect(descriptions["dynamic-nodes"]).toContain("configured suffix");
     expect(descriptions.auth).toContain("compatibility preflight");
     expect(descriptions.auth).toContain("recreating configured dynamic nodes");
+    expect(descriptions.storage).toContain("LogoBlobs");
+    expect(descriptions.storage).toContain("planId");
     expect(descriptions.storage).toContain("exact one-off node ports");
     expect(descriptions.storage).toContain("incomplete node definitions");
     expect(descriptions.upgrade).toContain("local_ydb_pull_status.progressPercent");
@@ -193,8 +199,9 @@ describe("local-ydb-toolkit product data", () => {
   it("covers every current toolkit tool exactly once", () => {
     const workflowTools = WORKFLOWS.flatMap((workflow) => workflow.tools);
 
+    expect(workflowTools).toHaveLength(TOOLKIT_RELEASE.toolCount);
     expect(new Set(workflowTools).size).toBe(workflowTools.length);
-    expect([...workflowTools].sort()).toEqual([...TOOLKIT_0_18_2_TOOLS].sort());
+    expect([...workflowTools].sort()).toEqual([...TOOLKIT_0_20_0_TOOLS].sort());
   });
 
   it("keeps public links stable for humans and agents", () => {
@@ -261,9 +268,9 @@ describe("local-ydb-toolkit product data", () => {
       purpose: "identity",
       featured: true,
       includeInSameAs: true,
-      lastChecked: "2026-10-07",
+      lastChecked: "2026-12-24",
     });
-    expect(official?.confirmedClaims.join(" ")).toContain("0.19.0");
+    expect(official?.confirmedClaims.join(" ")).toContain("0.20.0");
     expect(official?.confirmedClaims.join(" ")).not.toContain("0.15.2");
     expect(modelScope).toMatchObject({
       href: "https://modelscope.cn/mcp/servers/astandrik/local-ydb-mcp",
@@ -284,26 +291,26 @@ describe("local-ydb-toolkit product data", () => {
       accuracy: "partial",
       featured: false,
       includeInSameAs: false,
-      lastChecked: "2026-09-28",
+      lastChecked: "2026-12-24",
     });
     expect(gilde?.status).not.toMatch(/latest|current/);
     expect(gilde?.limitations.join(" ")).toContain(
       `does not establish coverage of current version ${TOOLKIT_RELEASE.version}`,
     );
     expect(gilde?.confirmedClaims.join(" ")).toContain("tarball SHA-256");
-    expect(gilde?.confirmedClaims.join(" ")).toContain("0.18.2");
-    expect(gilde?.confirmedClaims.join(" ")).toContain("2026-09-16");
-    expect(gilde?.confirmedClaims.join(" ")).toContain("0.16.1");
+    expect(gilde?.confirmedClaims.join(" ")).toContain("0.19.1");
+    expect(gilde?.confirmedClaims.join(" ")).toContain("2026-11-12");
+    expect(gilde?.confirmedClaims.join(" ")).toContain("0.19.0");
     expect(mcpindex).toMatchObject({
       href: PUBLIC_LINKS.mcpIndex,
       purpose: "change-monitoring",
       accuracy: "stale",
       featured: true,
       includeInSameAs: true,
-      lastChecked: "2026-08-21",
+      lastChecked: "2026-12-24",
     });
-    expect(mcpindex?.confirmedClaims.join(" ")).toContain("0.17.0");
-    expect(mcpindex?.confirmedClaims.join(" ")).toContain("2026-07-08");
+    expect(mcpindex?.confirmedClaims.join(" ")).toContain("0.19.1");
+    expect(mcpindex?.confirmedClaims.join(" ")).toContain("2026-10-13");
   });
 
   it("keeps all 34 audited ids unique with the extended and legacy contracts", () => {
@@ -374,7 +381,7 @@ describe("local-ydb-toolkit product data", () => {
       "mcp-sentinel": "unverified",
       "enterprise-dna": "stale",
       "mcp-so": "partial",
-      "mcp-toplist": "stale",
+      "mcp-toplist": "partial",
       "claude-code-marketplaces": "partial",
       lobehub: "partial",
       codeguilds: "stale",
@@ -390,34 +397,41 @@ describe("local-ydb-toolkit product data", () => {
       manifold: "stale",
       forge: "unverified",
       vibehackers: "stale",
-      verifymcp: "stale",
+      verifymcp: "partial",
       clawhub: "partial",
       "agent-plugins-directory": "partial",
       tashan: "partial",
       roninforge: "partial",
       skillfoxx: "partial",
-      mcpnav: "partial",
+      mcpnav: "stale",
       agentrank: "partial",
     });
     expect(new Set(MCP_REGISTRY_LINKS.map(({ lastChecked }) => lastChecked))).toEqual(
-      new Set(["2026-08-21", "2026-09-07", "2026-09-14", "2026-09-28", "2026-10-06", "2026-10-07"]),
+      new Set(["2026-08-21", "2026-09-07", "2026-09-14", "2026-09-28", "2026-10-06", "2026-12-24"]),
     );
     expect(
       MCP_REGISTRY_LINKS.filter(({ lastChecked }) => lastChecked === "2026-08-21"),
-    ).toHaveLength(24);
+    ).toHaveLength(17);
     expect(
       MCP_REGISTRY_LINKS.filter(({ lastChecked }) => lastChecked === "2026-09-28"),
-    ).toHaveLength(4);
+    ).toHaveLength(2);
     const reviewDates = new Map([
-      ["official-mcp-registry", "2026-10-07"],
-      ["verifymcp", "2026-09-07"],
+      ["official-mcp-registry", "2026-12-24"],
+      ["mcpindex", "2026-12-24"],
+      ["glama", "2026-12-24"],
+      ["wmcp", "2026-12-24"],
+      ["mcp-so", "2026-12-24"],
+      ["mcp-toplist", "2026-12-24"],
+      ["mcp-store", "2026-12-24"],
+      ["unyly", "2026-12-24"],
+      ["verifymcp", "2026-12-24"],
       ["clawhub", "2026-10-06"],
       ["agent-plugins-directory", "2026-09-07"],
       ["tashan", "2026-09-14"],
       ["roninforge", "2026-09-14"],
-      ["gilde", "2026-09-28"],
+      ["gilde", "2026-12-24"],
       ["skillfoxx", "2026-09-28"],
-      ["mcpnav", "2026-09-28"],
+      ["mcpnav", "2026-12-24"],
       ["agentrank", "2026-09-28"],
     ]);
     expect(
@@ -441,11 +455,14 @@ describe("local-ydb-toolkit product data", () => {
       return `${listing?.confirmedClaims.join(" ")} ${listing?.limitations.join(" ")}`;
     };
 
-    expect(textFor("gilde")).toContain("0.16.1");
-    expect(textFor("gilde")).toContain("0.18.2");
-    expect(textFor("mcpindex")).toContain("0.17.0");
-    expect(textFor("mcp-store")).toContain("0.17.0");
-    expect(textFor("unyly")).toContain("0.15.4");
+    expect(textFor("gilde")).toContain("0.19.0");
+    expect(textFor("gilde")).toContain("0.19.1");
+    expect(textFor("mcpindex")).toContain("0.19.1");
+    expect(textFor("mcp-store")).toContain("0.19.1");
+    expect(textFor("unyly")).toContain("0.1.9");
+    expect(textFor("mcp-toplist")).toContain("0.20.0");
+    expect(textFor("glama")).toContain("local_ydb_compact_vdisk");
+    expect(textFor("wmcp")).toContain("0.19.1");
     expect(textFor("manifold")).toContain("0.16.0");
     expect(textFor("awesome-mcp")).toContain("no longer present");
     expect(textFor("timeahead")).toContain("/lander");
@@ -492,20 +509,20 @@ describe("local-ydb-toolkit product data", () => {
       href: PUBLIC_LINKS.verifyMcp,
       category: "audit",
       sourceType: "automated",
-      accuracy: "stale",
+      accuracy: "partial",
       purpose: "independent-analysis",
       featured: false,
       includeInSameAs: false,
-      lastChecked: "2026-09-07",
+      lastChecked: "2026-12-24",
     });
     expect(verifyMcp?.confirmedClaims.join(" ")).toContain(
-      "version 0.18.2 on 2026-09-07",
+      "version 0.20.0 on 2026-12-24",
     );
     expect(verifyMcp?.limitations.join(" ")).toContain("beta");
-    expect(verifyMcp?.limitations.join(" ")).toContain("bounded automatic checks");
+    expect(verifyMcp?.limitations.join(" ")).toContain("39 tools");
     expect(verifyMcp?.limitations.join(" ")).toContain("configured Docker/YDB deployment");
 
-    expect(verifyMcp?.limitations.join(" ")).toContain(`current toolkit version is ${TOOLKIT_RELEASE.version}`);
+    expect(verifyMcp?.limitations.join(" ")).toContain("schema capture");
 
     expect(agentPluginsDirectory).toMatchObject({
       label: "AgentPluginsDirectory.com",
@@ -620,10 +637,10 @@ describe("local-ydb-toolkit product data", () => {
       href: "https://mcpnav.net/server/local-ydb-mcp/",
       category: "directory",
       sourceType: "automated",
-      accuracy: "partial",
+      accuracy: "stale",
       purpose: "installation-discovery",
-      claims: ["0.18.2", "npx -y @astandrik/local-ydb-mcp", "public MCP Registry"],
-      limitations: ["LOCAL_YDB_TOOLKIT_CONFIG", "no crawl date", "security audit"],
+      claims: ["0.19.1", "npx -y @astandrik/local-ydb-mcp", "public MCP Registry"],
+      limitations: ["LOCAL_YDB_TOOLKIT_CONFIG", "Pin version"],
     },
     {
       id: "agentrank",
@@ -637,7 +654,7 @@ describe("local-ydb-toolkit product data", () => {
       limitations: ["repository metadata", "Agent Framework", "recomputed daily", "no numeric value"],
     },
   ])(
-    "publishes dated 2026-09-28 evidence for $label",
+    "publishes the reviewed install and discovery evidence for $label",
     ({ id, label, href, category, sourceType, accuracy, purpose, claims, limitations }) => {
       const listing = MCP_REGISTRY_LINKS.find((candidate) => candidate.id === id);
 
@@ -650,7 +667,7 @@ describe("local-ydb-toolkit product data", () => {
         purpose,
         featured: false,
         includeInSameAs: false,
-        lastChecked: "2026-09-28",
+        lastChecked: id === "mcpnav" ? "2026-12-24" : "2026-09-28",
       });
       for (const claim of claims) {
         expect(listing?.confirmedClaims.join(" ")).toContain(claim);
