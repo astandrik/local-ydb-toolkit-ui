@@ -209,7 +209,7 @@ export const PROJECTS_USING_LOCAL_YDB: ProjectUsingLocalYdb[] = [
 ];
 
 const MCP_REGISTRY_REVIEW_DATE = "2026-08-21";
-const CURRENT_TOOLKIT_VERSION = "0.20.0";
+const CURRENT_TOOLKIT_VERSION = "0.21.0";
 
 function reviewedRegistryLink(
   link: Omit<McpRegistryLink, "lastChecked" | "note"> & {
@@ -405,7 +405,7 @@ export const MCP_REGISTRY_LINKS: McpRegistryLink[] = [
     purpose: "independent-analysis",
     userValue: "Review a categorized overview of what the server can operate.",
     confirmedClaims: [
-      "The mirrored README lists 40 tools including local_ydb_compact_vdisk and shows plugin 0.1.10 with MCP 0.20.0.",
+      "The mirrored README lists 40 tools including local_ydb_compact_vdisk and shows plugin 0.1.11 with MCP 0.21.0.",
     ],
     limitations: [
       "The README describes the release. It does not show which tools Glama has run.",
@@ -501,17 +501,17 @@ export const MCP_REGISTRY_LINKS: McpRegistryLink[] = [
     label: "MCP Toplist",
     href: PUBLIC_LINKS.mcpToplist,
     category: "directory",
-    status: "registry version history",
+    status: "version history through 0.20.0",
     description: "Tracked release history and install metadata for the official server ID.",
     sourceType: "automated",
-    accuracy: "partial",
+    accuracy: "stale",
     purpose: "version-metadata",
     userValue: "Check publication dates for the official server ID.",
     confirmedClaims: [
       "The page links the canonical repository and lists 0.20.0 as published on 2026-12-23.",
     ],
     limitations: [
-      "The directory has not verified the tool list or operational behavior.",
+      "The version history did not yet include 0.21.0 when checked. The directory has not verified the tool list or operational behavior.",
     ],
     featured: false,
     includeInSameAs: false,
@@ -817,17 +817,18 @@ export const MCP_REGISTRY_LINKS: McpRegistryLink[] = [
     label: "VerifyMCP",
     href: PUBLIC_LINKS.verifyMcp,
     category: "audit",
-    status: "artifact checked, schema pending",
+    status: "new package metadata, earlier scan",
     description: "Dated third-party analysis of the published npm artifact and MCP schema.",
     sourceType: "automated",
     accuracy: "partial",
     purpose: "independent-analysis",
     userValue: "Inspect independent provenance and MCP schema checks for the recorded package version.",
     confirmedClaims: [
-      "VerifyMCP reports that it analyzed version 0.20.0 on 2026-12-24 and verified its build provenance.",
+      "The JSON metadata lists version 0.21.0.",
+      "The scan page reports that VerifyMCP analyzed version 0.20.0 on 2026-12-24 and verified its build provenance.",
     ],
     limitations: [
-      "The report still lists 39 tools. VerifyMCP marks the schema capture for 0.20.0 as incomplete.",
+      "The report still lists 39 tools and marks the schema capture as incomplete. It does not confirm the runtime behavior of 0.21.0.",
       "VerifyMCP is beta and its findings are bounded automatic checks.",
       "The scan does not verify operational safety on a configured Docker/YDB deployment.",
     ],
@@ -1157,7 +1158,7 @@ codex plugin add local-ydb-toolkit@local-ydb-toolkit`,
     configSnippet:
       "To update an existing installation, run codex plugin marketplace upgrade local-ydb-toolkit. Start a new Codex session after installation. This repository marketplace plugin is separate from the public OpenAI skills-only submission, which has not been published.",
     description:
-      `Plugin 0.1.10 bundles the local-ydb skill with MCP ${CURRENT_TOOLKIT_VERSION}. Requires Node.js 20.19+ and npm. Use an absolute configPath or LOCAL_YDB_TOOLKIT_CONFIG because MCP starts from the plugin root.`,
+      `Plugin 0.1.11 bundles the local-ydb skill with MCP ${CURRENT_TOOLKIT_VERSION}. Requires Node.js 20.19+ and npm. Use an absolute configPath or LOCAL_YDB_TOOLKIT_CONFIG because MCP starts from the plugin root.`,
   },
 ];
 
@@ -1246,7 +1247,7 @@ export const WORKFLOWS: Workflow[] = [
     id: "storage",
     title: "Storage",
     description:
-      "Inspect placement, add groups and verify cleanup targets. Compact LogoBlobs on one VDisk with the reviewed planId and confirm: true. Group reduction preserves exact one-off node ports and stops on incomplete node definitions.",
+      "Inspect placement, add groups and verify cleanup targets. Compact LogoBlobs on one VDisk with the reviewed planId and confirm: true. Over SSH, port 8765 can stay unpublished on a single Docker network with a static private IPv4 address. Group reduction preserves exact one-off node ports and stops on incomplete node definitions.",
     tools: [
       "local_ydb_storage_placement",
       "local_ydb_compact_vdisk",

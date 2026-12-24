@@ -56,7 +56,8 @@ describe("agent-readable markdown", () => {
     expect(body).toContain("/docs/webhooks");
     expect(body).toContain("/guides");
     expect(body).toContain("@astandrik/local-ydb-mcp@latest");
-    expect(body).toContain("0.20.0, 40 tools");
+    expect(body).toContain("0.21.0, 40 tools");
+    expect(body).toContain("monitoringBaseUrl");
     expect(body).toContain(`[Security policy](${PUBLIC_LINKS.security})`);
     expect(body).toContain("confirm: true");
     expect(body).toContain("## Featured external listings");

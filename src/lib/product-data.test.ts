@@ -18,7 +18,7 @@ import {
   getInstallOption,
 } from "@/lib/product-data";
 
-const TOOLKIT_0_20_0_TOOLS = [
+const TOOLKIT_0_21_0_TOOLS = [
   "local_ydb_inventory",
   "local_ydb_database_status",
   "local_ydb_healthcheck",
@@ -74,7 +74,7 @@ describe("local-ydb-toolkit product data", () => {
   it("publishes the reviewed toolkit release snapshot", () => {
     expect(TOOLKIT_RELEASE).toEqual({
       package: "@astandrik/local-ydb-mcp",
-      version: "0.20.0",
+      version: "0.21.0",
       toolCount: 40,
       checkedAt: "2026-12-24",
     });
@@ -132,7 +132,7 @@ describe("local-ydb-toolkit product data", () => {
       "codex plugin marketplace add astandrik/local-ydb-toolkit --ref main\n" +
         "codex plugin add local-ydb-toolkit@local-ydb-toolkit",
     );
-    expect(plugin.description).toContain("0.1.10");
+    expect(plugin.description).toContain("0.1.11");
     expect(plugin.description).toContain(TOOLKIT_RELEASE.version);
     expect(plugin.description).toContain("Node.js 20.19+");
     expect(plugin.description).toContain("absolute configPath");
@@ -187,6 +187,8 @@ describe("local-ydb-toolkit product data", () => {
     expect(descriptions.auth).toContain("recreating configured dynamic nodes");
     expect(descriptions.storage).toContain("LogoBlobs");
     expect(descriptions.storage).toContain("planId");
+    expect(descriptions.storage).toContain("SSH");
+    expect(descriptions.storage).toContain("static private IPv4");
     expect(descriptions.storage).toContain("exact one-off node ports");
     expect(descriptions.storage).toContain("incomplete node definitions");
     expect(descriptions.upgrade).toContain("local_ydb_pull_status.progressPercent");
@@ -201,7 +203,7 @@ describe("local-ydb-toolkit product data", () => {
 
     expect(workflowTools).toHaveLength(TOOLKIT_RELEASE.toolCount);
     expect(new Set(workflowTools).size).toBe(workflowTools.length);
-    expect([...workflowTools].sort()).toEqual([...TOOLKIT_0_20_0_TOOLS].sort());
+    expect([...workflowTools].sort()).toEqual([...TOOLKIT_0_21_0_TOOLS].sort());
   });
 
   it("keeps public links stable for humans and agents", () => {
@@ -274,7 +276,7 @@ describe("local-ydb-toolkit product data", () => {
       includeInSameAs: true,
       lastChecked: "2026-12-24",
     });
-    expect(official?.confirmedClaims.join(" ")).toContain("0.20.0");
+    expect(official?.confirmedClaims.join(" ")).toContain("0.21.0");
     expect(official?.confirmedClaims.join(" ")).not.toContain("0.15.2");
     expect(modelScope).toMatchObject({
       href: "https://modelscope.cn/mcp/servers/astandrik/local-ydb-mcp",
@@ -402,7 +404,7 @@ describe("local-ydb-toolkit product data", () => {
       "mcp-sentinel": "unverified",
       "enterprise-dna": "stale",
       "mcp-so": "partial",
-      "mcp-toplist": "partial",
+      "mcp-toplist": "stale",
       "claude-code-marketplaces": "partial",
       lobehub: "partial",
       codeguilds: "stale",
@@ -484,6 +486,7 @@ describe("local-ydb-toolkit product data", () => {
     expect(textFor("unyly")).toContain("0.1.9");
     expect(textFor("mcp-toplist")).toContain("0.20.0");
     expect(textFor("glama")).toContain("local_ydb_compact_vdisk");
+    expect(textFor("glama")).toContain("plugin 0.1.11 with MCP 0.21.0");
     expect(textFor("wmcp")).toContain("0.19.1");
     expect(textFor("manifold")).toContain("0.16.0");
     expect(textFor("awesome-mcp")).toContain("no longer present");
@@ -540,6 +543,7 @@ describe("local-ydb-toolkit product data", () => {
     expect(verifyMcp?.confirmedClaims.join(" ")).toContain(
       "version 0.20.0 on 2026-12-24",
     );
+    expect(verifyMcp?.confirmedClaims.join(" ")).toContain("0.21.0");
     expect(verifyMcp?.limitations.join(" ")).toContain("beta");
     expect(verifyMcp?.limitations.join(" ")).toContain("39 tools");
     expect(verifyMcp?.limitations.join(" ")).toContain("configured Docker/YDB deployment");
