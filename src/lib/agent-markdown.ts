@@ -91,6 +91,7 @@ Current reviewed toolkit snapshot: ${TOOLKIT_RELEASE.package} ${TOOLKIT_RELEASE.
 - Run bounded managed YQL against the selected configured local-ydb profile.
 - Generate, validate, and apply YDB table DDL with explicit confirmation.
 - Harden local YDB native auth while keeping password files local.
+- Plan LogoBlobs compaction for one VDisk with \`local_ydb_compact_vdisk\`. Submit only with the reviewed \`planId\` and \`confirm: true\`.
 - List dumps, dump or restore tenant-relative paths, inspect storage placement, and upgrade local-ydb images.
 
 ## Primary install
