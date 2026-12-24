@@ -21,7 +21,7 @@ import {
   buildWebhooksMarkdown,
   buildYdbSchemaDdlMcpGuideMarkdown,
 } from "@/lib/agent-markdown";
-import clawHubAudit from "@/lib/__fixtures__/clawhub-audit-1.0.4.json";
+import clawHubAudit from "@/lib/__fixtures__/clawhub-audit-1.0.5.json";
 import { MCP_REGISTRY_LINKS, PUBLIC_LINKS } from "@/lib/product-data";
 
 describe("agent-readable markdown", () => {
@@ -193,10 +193,10 @@ describe("agent-readable markdown", () => {
     expect(clawHubCard).toContain(`skill version ${clawHubAudit.version}`);
     expect(clawHubCard).toContain(clawHubAudit.auditTime);
     expect(clawHubCard).toContain(clawHubAudit.outcome);
-    expect(clawHubCard).toContain(clawHubAudit.reason);
+    expect(clawHubCard).toContain(`verification API returned ${clawHubAudit.decision}`);
     expect(clawHubCard).toContain(clawHubAudit.skillspector.recommendation);
-    expect(clawHubCard).toContain("certificate verification");
-    expect(clawHubCard).not.toMatch(/card shows Pass|VirusTotal|hardcoded-secret/);
+    expect(clawHubCard).toContain("TLS certificate verification");
+    expect(clawHubCard).not.toMatch(/security\.status_not_clean|skips certificate verification|VirusTotal|hardcoded-secret/);
     expect(clawHubCard).toContain(`Checked: ${clawHubAudit.auditTime.slice(0, 10)}`);
     expect(clawHubCard).toContain(`[Security audit](${PUBLIC_LINKS.clawHubAudit})`);
     expect(body).toContain(
