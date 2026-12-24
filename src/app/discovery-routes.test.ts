@@ -260,9 +260,9 @@ describe("agent discovery routes", () => {
       expect.arrayContaining([
         expect.objectContaining({
           label: "Enterprise DNA",
-          accuracy: "stale",
+          accuracy: "unverified",
           purpose: "version-metadata",
-          lastChecked: "2026-08-21",
+          lastChecked: "2026-12-24",
         }),
         expect.objectContaining({
           label: "Timeahead MCPScore",
@@ -289,7 +289,7 @@ describe("agent discovery routes", () => {
           id: "agent-plugins-directory",
           href: "https://agentpluginsdirectory.com/plugins/local-ydb-toolkit",
           purpose: "installation-discovery",
-          lastChecked: "2026-09-07",
+          lastChecked: "2026-12-24",
         }),
       ]),
     );

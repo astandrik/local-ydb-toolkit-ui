@@ -196,7 +196,7 @@ describe("read-only promo MCP tools", () => {
         expect.objectContaining({
           id: "agent-plugins-directory",
           href: "https://agentpluginsdirectory.com/plugins/local-ydb-toolkit",
-          lastChecked: "2026-09-07",
+          lastChecked: "2026-12-24",
         }),
         expect.objectContaining({
           id: "gilde",
@@ -206,7 +206,7 @@ describe("read-only promo MCP tools", () => {
         expect.objectContaining({
           id: "skillfoxx",
           href: "https://skillfoxx.ru/en/plugins/local-ydb-toolkit",
-          lastChecked: "2026-09-28",
+          lastChecked: "2026-12-24",
         }),
         expect.objectContaining({
           id: "mcpnav",
