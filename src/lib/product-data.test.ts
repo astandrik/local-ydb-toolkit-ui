@@ -1,6 +1,6 @@
 import { describe, expect, it } from "vitest";
 
-import clawHubAudit from "@/lib/__fixtures__/clawhub-audit-1.0.4.json";
+import clawHubAudit from "@/lib/__fixtures__/clawhub-audit-1.0.5.json";
 import {
   AGENT_BOUNDARIES,
   GUIDE_LINKS,
@@ -601,22 +601,22 @@ describe("local-ydb-toolkit product data", () => {
     });
     const claims = listing?.confirmedClaims.join(" ");
     const limitations = listing?.limitations.join(" ");
-    const { version, auditTime, decision, reason, outcome, clawscan, skillspector } = clawHubAudit;
+    const { version, auditTime, decision, outcome, clawscan, skillspector } = clawHubAudit;
     expect(listing?.auditHref).toBe(clawHubAudit.source);
     expect(claims).toContain(`skill version ${version}`);
-    expect(claims).toContain("VDisk compaction");
+    expect(claims).toContain("TLS certificate verification");
     expect(claims).toContain(auditTime);
-    expect(claims).toContain(outcome);
-    expect(claims).toContain(`${clawscan.status} with ${clawscan.confidence} confidence`);
-    expect(claims).toContain(`${decision} (${reason})`);
+    expect(claims).toContain(`audit shows ${outcome}`);
+    expect(claims).toContain(`${clawscan.status} (${clawscan.verdict}) with ${clawscan.confidence} confidence`);
+    expect(claims).toContain(`verification API returned ${decision}`);
     expect(claims).toContain(`SkillSpector reports ${skillspector.reportedFindings} findings`);
     expect(claims).toContain(skillspector.severity);
     expect(claims).toContain(skillspector.recommendation);
     expect(limitations).toContain(`${skillspector.fullyInspected} of ${skillspector.totalComponents} components`);
-    expect(limitations).toContain(`${skillspector.exportedFindings} of the ${skillspector.reportedFindings} findings`);
-    expect(limitations).toContain("certificate verification");
+    expect(skillspector.exportedFindings).toBe(skillspector.reportedFindings);
+    expect(limitations).toContain("mcp-tool-scenarios.md");
     expect(limitations).toContain("npm MCP server");
-    expect(`${claims} ${limitations}`).not.toMatch(/VirusTotal|clean \/ benign|hardcoded-secret|card shows Pass/);
+    expect(`${claims} ${limitations}`).not.toMatch(/security\.status_not_clean|skips certificate verification|VirusTotal|hardcoded-secret/);
   });
 
   it.each([
