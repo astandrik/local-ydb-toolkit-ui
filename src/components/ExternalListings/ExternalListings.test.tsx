@@ -4,7 +4,7 @@ import { describe, expect, it, vi } from "vitest";
 
 import ListingsPage from "@/app/listings/page";
 import { PromoPage } from "@/components/PromoPage/PromoPage";
-import clawHubAudit from "@/lib/__fixtures__/clawhub-audit-1.0.5.json";
+import clawHubAudit from "@/lib/__fixtures__/clawhub-audit-1.0.6.json";
 import { MCP_REGISTRY_LINKS, PUBLIC_LINKS } from "@/lib/product-data";
 
 vi.mock("@/components/AskAI/AskAIPanel", () => ({
@@ -142,7 +142,10 @@ describe("homepage and external listing pages", () => {
     expect(clawHubCard).toContain(clawHubAudit.auditTime);
     expect(clawHubCard).toContain(clawHubAudit.outcome);
     expect(clawHubCard).toContain(`verification API returned ${clawHubAudit.decision}`);
-    expect(clawHubCard).toContain(clawHubAudit.skillspector.recommendation);
+    expect(clawHubCard).toContain(`returned ${clawHubAudit.skillspector.recommendation}`);
+    expect(clawHubCard).toContain("9 of 9 files (100%)");
+    expect(clawHubCard).toContain("0 findings");
+    expect(clawHubCard).not.toContain("DO_NOT_INSTALL");
     expect(clawHubCard).toContain("TLS certificate verification");
     expect(clawHubCard).not.toMatch(/security\.status_not_clean|skips certificate verification|VirusTotal|hardcoded-secret/);
     expect(clawHubCard).toContain('<time dateTime="2026-12-24">2026-12-24</time>');
