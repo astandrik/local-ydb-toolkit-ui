@@ -130,6 +130,7 @@ export const PUBLIC_LINKS = {
   targetSite: "https://local-ydb-toolkit.ydb-qdrant.tech",
   github: "https://github.com/astandrik/local-ydb-toolkit",
   context7: "https://context7.com/astandrik/local-ydb-toolkit",
+  serverdex: "https://serverdex.io/server/io-github-astandrik-local-ydb-mcp",
   security: "https://github.com/astandrik/local-ydb-toolkit/security/policy",
   npm: "https://www.npmjs.com/package/@astandrik/local-ydb-mcp",
   githubAction:
