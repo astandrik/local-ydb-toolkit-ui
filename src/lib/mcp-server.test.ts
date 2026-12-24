@@ -99,7 +99,7 @@ describe("read-only promo MCP tools", () => {
 
     const result = await callPromoToolForTest("get_public_links", {});
 
-    expect(result.structuredContent.links).toHaveProperty("mcpRegistries.length", 34);
+    expect(result.structuredContent.links).toHaveProperty("mcpRegistries.length", 35);
     expect(result.structuredContent.links).toHaveProperty("mcpRegistries", MCP_REGISTRY_LINKS);
     expect(result.structuredContent).toMatchObject({
       links: {

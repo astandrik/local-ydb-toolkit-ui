@@ -6,7 +6,7 @@ import {
 } from "@/lib/site-metadata";
 
 describe("site metadata", () => {
-  it("limits JSON-LD identity to primary sources and three selected listings", () => {
+  it("limits JSON-LD identity to primary sources and four selected listings", () => {
     const jsonLd = getWebsiteJsonLd();
 
     expect(jsonLd.sameAs).toEqual([
@@ -16,6 +16,7 @@ describe("site metadata", () => {
       "https://registry.modelcontextprotocol.io/?q=io.github.astandrik%2Flocal-ydb-mcp",
       "https://modelscope.cn/mcp/servers/astandrik/local-ydb-mcp",
       "https://mcpindex.ai/server/io-github-astandrik-local-ydb-mcp",
+      "https://serverdex.io/server/io-github-astandrik-local-ydb-mcp",
     ]);
   });
 

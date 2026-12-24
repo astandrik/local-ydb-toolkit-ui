@@ -293,7 +293,7 @@ describe("agent discovery routes", () => {
         }),
       ]),
     );
-    expect(body.mcpRegistryLinks).toHaveLength(34);
+    expect(body.mcpRegistryLinks).toHaveLength(35);
     expect(body.mcpRegistryLinks).toEqual(expect.arrayContaining([
       expect.objectContaining({
         id: "clawhub",
@@ -317,7 +317,7 @@ describe("agent discovery routes", () => {
     });
     expect(
       body.mcpRegistryLinks.filter((link: { featured: boolean }) => link.featured),
-    ).toHaveLength(3);
+    ).toHaveLength(4);
     expect(body.mcpDirectorySnapshotWarning).toContain(
       "not security attestations",
     );

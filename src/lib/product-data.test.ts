@@ -232,6 +232,9 @@ describe("local-ydb-toolkit product data", () => {
     expect(PUBLIC_LINKS.mcpIndex).toBe(
       "https://mcpindex.ai/server/io-github-astandrik-local-ydb-mcp",
     );
+    expect(PUBLIC_LINKS.serverdex).toBe(
+      "https://serverdex.io/server/io-github-astandrik-local-ydb-mcp",
+    );
     expect(PUBLIC_LINKS.awesomeMcpServers).toBe(
       "https://github.com/punkpeye/awesome-mcp-servers#databases",
     );
@@ -255,13 +258,14 @@ describe("local-ydb-toolkit product data", () => {
     );
   });
 
-  it("publishes only the three selected featured and sameAs listings", () => {
+  it("publishes only the four selected featured and sameAs listings", () => {
     const official = MCP_REGISTRY_LINKS.find(
       ({ id }) => id === "official-mcp-registry",
     );
     const modelScope = MCP_REGISTRY_LINKS.find(({ id }) => id === "modelscope");
     const gilde = MCP_REGISTRY_LINKS.find(({ id }) => id === "gilde");
     const mcpindex = MCP_REGISTRY_LINKS.find(({ id }) => id === "mcpindex");
+    const serverdex = MCP_REGISTRY_LINKS.find(({ id }) => id === "serverdex");
 
     expect(official).toMatchObject({
       href: PUBLIC_LINKS.officialMcpRegistry,
@@ -311,12 +315,28 @@ describe("local-ydb-toolkit product data", () => {
     });
     expect(mcpindex?.confirmedClaims.join(" ")).toContain("0.19.1");
     expect(mcpindex?.confirmedClaims.join(" ")).toContain("2026-10-13");
+    expect(serverdex).toMatchObject({
+      href: PUBLIC_LINKS.serverdex,
+      purpose: "installation-discovery",
+      sourceType: "automated",
+      accuracy: "stale",
+      featured: true,
+      includeInSameAs: true,
+      lastChecked: "2026-12-24",
+    });
+    expect(serverdex?.confirmedClaims.join(" ")).toContain(
+      "@astandrik/local-ydb-mcp@0.20.0",
+    );
+    expect(serverdex?.limitations.join(" ")).toContain("0.21.0");
+    expect(serverdex?.limitations.join(" ")).toContain(
+      "LOCAL_YDB_TOOLKIT_CONFIG",
+    );
   });
 
-  it("keeps all 34 audited ids unique with the extended and legacy contracts", () => {
+  it("keeps all 35 audited ids unique with the extended and legacy contracts", () => {
     const ids = MCP_REGISTRY_LINKS.map((link) => link.id);
 
-    expect(ids).toHaveLength(34);
+    expect(ids).toHaveLength(35);
     expect(new Set(ids).size).toBe(ids.length);
     expect(
       MCP_REGISTRY_LINKS.every(
@@ -375,6 +395,7 @@ describe("local-ydb-toolkit product data", () => {
       modelscope: "partial",
       gilde: "partial",
       mcpindex: "stale",
+      serverdex: "stale",
       "curated-mcp": "partial",
       glama: "partial",
       wmcp: "stale",
@@ -418,6 +439,7 @@ describe("local-ydb-toolkit product data", () => {
     const reviewDates = new Map([
       ["official-mcp-registry", "2026-12-24"],
       ["mcpindex", "2026-12-24"],
+      ["serverdex", "2026-12-24"],
       ["glama", "2026-12-24"],
       ["wmcp", "2026-12-24"],
       ["mcp-so", "2026-12-24"],
@@ -679,7 +701,7 @@ describe("local-ydb-toolkit product data", () => {
     },
   );
 
-  it("assigns the requested purpose groups and exactly three sameAs listings", () => {
+  it("assigns the requested purpose groups and exactly four sameAs listings", () => {
     const idsFor = (purpose: (typeof MCP_LISTING_PURPOSES)[number]["id"]) =>
       MCP_REGISTRY_LINKS.filter((link) => link.purpose === purpose).map(
         (link) => link.id,
@@ -688,6 +710,7 @@ describe("local-ydb-toolkit product data", () => {
     expect(idsFor("identity")).toEqual(["official-mcp-registry"]);
     expect(idsFor("installation-discovery")).toEqual([
       "modelscope",
+      "serverdex",
       "curated-mcp",
       "mcp-so",
       "claude-code-marketplaces",
@@ -737,6 +760,7 @@ describe("local-ydb-toolkit product data", () => {
       "official-mcp-registry",
       "modelscope",
       "mcpindex",
+      "serverdex",
     ]);
     expect(sameAs).toEqual(featured);
   });

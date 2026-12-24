@@ -176,7 +176,7 @@ describe("agent-readable markdown", () => {
     expect(body).toContain("## Version metadata");
     expect(body).toContain("## Change monitoring");
     expect(body).toContain("## Independent analysis");
-    expect(body.match(/^### \[/gm)).toHaveLength(34);
+    expect(body.match(/^### \[/gm)).toHaveLength(35);
     for (const listing of MCP_REGISTRY_LINKS) {
       expect(body.split(`### [${listing.label}](${listing.href})`)).toHaveLength(
         2,
@@ -216,7 +216,7 @@ describe("agent-readable markdown", () => {
       }
     }
     for (const listing of MCP_REGISTRY_LINKS.filter(({ id }) =>
-      ["gilde", "skillfoxx", "mcpnav", "agentrank"].includes(id),
+      ["gilde", "serverdex", "skillfoxx", "mcpnav", "agentrank"].includes(id),
     )) {
       const card = body.split(`### [${listing.label}](${listing.href})`)[1].split("\n### ")[0];
       expect(card).toContain(`Checked: ${listing.lastChecked}`);
@@ -228,7 +228,7 @@ describe("agent-readable markdown", () => {
     expect(body).not.toContain("unverified accuracy");
   });
 
-  it("keeps compact discovery pages limited to the three featured listings", () => {
+  it("keeps compact discovery pages limited to the four featured listings", () => {
     const pages = [
       buildLlmsText(),
       buildLlmsFullText(),
