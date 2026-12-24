@@ -1,7 +1,7 @@
 import { describe, expect, it, vi } from "vitest";
 
 import { callPromoToolForTest } from "@/lib/mcp-server";
-import clawHubAudit from "@/lib/__fixtures__/clawhub-audit-1.0.2.json";
+import clawHubAudit from "@/lib/__fixtures__/clawhub-audit-1.0.4.json";
 import { MCP_REGISTRY_LINKS } from "@/lib/product-data";
 
 describe("read-only promo MCP tools", () => {
@@ -107,13 +107,13 @@ describe("read-only promo MCP tools", () => {
           expect.objectContaining({
             id: "clawhub",
             auditHref: "https://clawhub.ai/astandrik/skills/local-ydb/security-audit",
-            lastChecked: "2026-10-06",
+            lastChecked: "2026-12-24",
             confirmedClaims: expect.arrayContaining([
               expect.stringContaining(`skill version ${clawHubAudit.version}`),
               expect.stringContaining(clawHubAudit.auditTime),
               expect.stringContaining(clawHubAudit.skillspector.recommendation),
-              expect.stringContaining(`VirusTotal reports ${clawHubAudit.virustotal.status}`),
-              expect.stringContaining("clean / benign"),
+              expect.stringContaining(clawHubAudit.reason),
+              expect.stringContaining(clawHubAudit.outcome),
             ]),
             accuracy: "partial",
             featured: false,
@@ -196,7 +196,7 @@ describe("read-only promo MCP tools", () => {
         expect.objectContaining({
           id: "agent-plugins-directory",
           href: "https://agentpluginsdirectory.com/plugins/local-ydb-toolkit",
-          lastChecked: "2026-09-07",
+          lastChecked: "2026-12-24",
         }),
         expect.objectContaining({
           id: "gilde",
@@ -206,7 +206,7 @@ describe("read-only promo MCP tools", () => {
         expect.objectContaining({
           id: "skillfoxx",
           href: "https://skillfoxx.ru/en/plugins/local-ydb-toolkit",
-          lastChecked: "2026-09-28",
+          lastChecked: "2026-12-24",
         }),
         expect.objectContaining({
           id: "mcpnav",

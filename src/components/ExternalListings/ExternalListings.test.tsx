@@ -4,7 +4,7 @@ import { describe, expect, it, vi } from "vitest";
 
 import ListingsPage from "@/app/listings/page";
 import { PromoPage } from "@/components/PromoPage/PromoPage";
-import clawHubAudit from "@/lib/__fixtures__/clawhub-audit-1.0.2.json";
+import clawHubAudit from "@/lib/__fixtures__/clawhub-audit-1.0.4.json";
 import { MCP_REGISTRY_LINKS, PUBLIC_LINKS } from "@/lib/product-data";
 
 vi.mock("@/components/AskAI/AskAIPanel", () => ({
@@ -139,18 +139,13 @@ describe("homepage and external listing pages", () => {
     expect(clawHubCard).toContain(`href="${PUBLIC_LINKS.clawHubAudit}"`);
     expect(clawHubCard).toContain("Read security audit");
     expect(clawHubCard).toContain(`skill version ${clawHubAudit.version}`);
-    expect(clawHubCard).toContain("Outcome: Review");
-    expect(clawHubCard).toContain("card shows Pass");
-    expect(clawHubCard).toContain("Critical hardcoded-secret finding");
     expect(clawHubCard).toContain(clawHubAudit.auditTime);
+    expect(clawHubCard).toContain(clawHubAudit.outcome);
+    expect(clawHubCard).toContain(clawHubAudit.reason);
     expect(clawHubCard).toContain(clawHubAudit.skillspector.recommendation);
-    expect(clawHubCard).toContain(clawHubAudit.skillspector.severity);
-    expect(clawHubCard).toContain(`VirusTotal reports ${clawHubAudit.virustotal.status}`);
-    expect(clawHubCard).toContain(`${clawHubAudit.skillspector.exportedFindings} of ${clawHubAudit.skillspector.reportedFindings} reported finding descriptions`);
-    expect(clawHubCard).not.toContain("results are absent");
-    expect(clawHubCard).toContain("requires verified root-password rotation");
-    expect(clawHubCard).not.toContain("does not explicitly require rotating");
-    expect(clawHubCard).toContain('<time dateTime="2026-10-06">2026-10-06</time>');
+    expect(clawHubCard).toContain("certificate verification");
+    expect(clawHubCard).not.toMatch(/card shows Pass|VirusTotal|hardcoded-secret/);
+    expect(clawHubCard).toContain('<time dateTime="2026-12-24">2026-12-24</time>');
     for (const listing of MCP_REGISTRY_LINKS) {
       expect(html.split(`data-listing-id="${listing.id}"`)).toHaveLength(2);
       expect(html).toContain(`href="${listing.href.replaceAll("&", "&amp;")}"`);

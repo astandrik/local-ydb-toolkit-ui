@@ -1,7 +1,7 @@
 import type { MetadataRoute } from "next";
 import { describe, expect, it, vi } from "vitest";
 
-import clawHubAudit from "@/lib/__fixtures__/clawhub-audit-1.0.2.json";
+import clawHubAudit from "@/lib/__fixtures__/clawhub-audit-1.0.4.json";
 import { MCP_REGISTRY_LINKS } from "@/lib/product-data";
 
 describe("agent discovery routes", () => {
@@ -260,9 +260,9 @@ describe("agent discovery routes", () => {
       expect.arrayContaining([
         expect.objectContaining({
           label: "Enterprise DNA",
-          accuracy: "stale",
+          accuracy: "unverified",
           purpose: "version-metadata",
-          lastChecked: "2026-08-21",
+          lastChecked: "2026-12-24",
         }),
         expect.objectContaining({
           label: "Timeahead MCPScore",
@@ -289,7 +289,7 @@ describe("agent discovery routes", () => {
           id: "agent-plugins-directory",
           href: "https://agentpluginsdirectory.com/plugins/local-ydb-toolkit",
           purpose: "installation-discovery",
-          lastChecked: "2026-09-07",
+          lastChecked: "2026-12-24",
         }),
       ]),
     );
@@ -298,12 +298,12 @@ describe("agent discovery routes", () => {
       expect.objectContaining({
         id: "clawhub",
         auditHref: "https://clawhub.ai/astandrik/skills/local-ydb/security-audit",
-        lastChecked: "2026-10-06",
+        lastChecked: "2026-12-24",
         confirmedClaims: expect.arrayContaining([
           expect.stringContaining(`skill version ${clawHubAudit.version}`),
           expect.stringContaining(clawHubAudit.auditTime),
           expect.stringContaining(clawHubAudit.skillspector.recommendation),
-          expect.stringContaining(`VirusTotal reports ${clawHubAudit.virustotal.status}`),
+          expect.stringContaining(clawHubAudit.reason),
         ]),
       }),
     ]));

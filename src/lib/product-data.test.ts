@@ -1,6 +1,6 @@
 import { describe, expect, it } from "vitest";
 
-import clawHubAudit from "@/lib/__fixtures__/clawhub-audit-1.0.2.json";
+import clawHubAudit from "@/lib/__fixtures__/clawhub-audit-1.0.4.json";
 import {
   AGENT_BOUNDARIES,
   GUIDE_LINKS,
@@ -402,27 +402,27 @@ describe("local-ydb-toolkit product data", () => {
       glama: "partial",
       wmcp: "stale",
       "mcp-sentinel": "unverified",
-      "enterprise-dna": "stale",
+      "enterprise-dna": "unverified",
       "mcp-so": "partial",
       "mcp-toplist": "stale",
-      "claude-code-marketplaces": "partial",
+      "claude-code-marketplaces": "unverified",
       lobehub: "partial",
-      codeguilds: "stale",
-      "awesome-mcp": "stale",
+      codeguilds: "unverified",
+      "awesome-mcp": "partial",
       "awesome-skills": "misleading",
-      skiln: "misleading",
+      skiln: "partial",
       policylayer: "partial",
       "mcp-conformance": "stale",
       timeahead: "unverified",
       "pulse-mcp": "partial",
       "mcp-store": "stale",
       unyly: "stale",
-      manifold: "stale",
+      manifold: "unverified",
       forge: "unverified",
       vibehackers: "stale",
       verifymcp: "partial",
       clawhub: "partial",
-      "agent-plugins-directory": "partial",
+      "agent-plugins-directory": "unverified",
       tashan: "partial",
       roninforge: "partial",
       skillfoxx: "partial",
@@ -430,15 +430,23 @@ describe("local-ydb-toolkit product data", () => {
       agentrank: "partial",
     });
     expect(new Set(MCP_REGISTRY_LINKS.map(({ lastChecked }) => lastChecked))).toEqual(
-      new Set(["2026-08-21", "2026-09-07", "2026-09-14", "2026-09-28", "2026-10-06", "2026-12-24"]),
+      new Set(["2026-08-21", "2026-09-14", "2026-09-28", "2026-12-24"]),
     );
     expect(
       MCP_REGISTRY_LINKS.filter(({ lastChecked }) => lastChecked === "2026-08-21"),
-    ).toHaveLength(17);
+    ).toHaveLength(9);
     expect(
       MCP_REGISTRY_LINKS.filter(({ lastChecked }) => lastChecked === "2026-09-28"),
-    ).toHaveLength(2);
+    ).toHaveLength(1);
     const reviewDates = new Map([
+      ["mcp-sentinel", "2026-12-24"],
+      ["enterprise-dna", "2026-12-24"],
+      ["claude-code-marketplaces", "2026-12-24"],
+      ["codeguilds", "2026-12-24"],
+      ["awesome-mcp", "2026-12-24"],
+      ["awesome-skills", "2026-12-24"],
+      ["skiln", "2026-12-24"],
+      ["manifold", "2026-12-24"],
       ["official-mcp-registry", "2026-12-24"],
       ["mcpindex", "2026-12-24"],
       ["serverdex", "2026-12-24"],
@@ -449,12 +457,12 @@ describe("local-ydb-toolkit product data", () => {
       ["mcp-store", "2026-12-24"],
       ["unyly", "2026-12-24"],
       ["verifymcp", "2026-12-24"],
-      ["clawhub", "2026-10-06"],
-      ["agent-plugins-directory", "2026-09-07"],
+      ["clawhub", "2026-12-24"],
+      ["agent-plugins-directory", "2026-12-24"],
       ["tashan", "2026-09-14"],
       ["roninforge", "2026-09-14"],
       ["gilde", "2026-12-24"],
-      ["skillfoxx", "2026-09-28"],
+      ["skillfoxx", "2026-12-24"],
       ["mcpnav", "2026-12-24"],
       ["agentrank", "2026-09-28"],
     ]);
@@ -489,7 +497,13 @@ describe("local-ydb-toolkit product data", () => {
     expect(textFor("glama")).toContain("plugin 0.1.11 with MCP 0.21.0");
     expect(textFor("wmcp")).toContain("0.19.1");
     expect(textFor("manifold")).toContain("0.16.0");
-    expect(textFor("awesome-mcp")).toContain("no longer present");
+    expect(textFor("claude-code-marketplaces")).toContain("HTTP 410");
+    expect(textFor("agent-plugins-directory")).toContain("HTTP 404");
+    expect(textFor("codeguilds")).toContain("HTTP 402");
+    expect(textFor("enterprise-dna")).toContain("/resources");
+    expect(textFor("manifold")).toContain("/platform/supply-chain");
+    expect(textFor("mcp-sentinel")).toContain("sign-in");
+    expect(textFor("skillfoxx")).toContain("Gemini CLI gallery");
     expect(textFor("timeahead")).toContain("/lander");
     expect(textFor("forge")).toContain("404");
   });
@@ -555,11 +569,11 @@ describe("local-ydb-toolkit product data", () => {
       href: PUBLIC_LINKS.agentPluginsDirectory,
       category: "directory",
       sourceType: "automated",
-      accuracy: "partial",
+      accuracy: "unverified",
       purpose: "installation-discovery",
       featured: false,
       includeInSameAs: false,
-      lastChecked: "2026-09-07",
+      lastChecked: "2026-12-24",
     });
     expect(agentPluginsDirectory?.confirmedClaims.join(" ")).toContain(
       "Agent Plugins 1.0.0",
@@ -583,28 +597,26 @@ describe("local-ydb-toolkit product data", () => {
       purpose: "independent-analysis",
       featured: false,
       includeInSameAs: false,
-      lastChecked: "2026-10-06",
+      lastChecked: "2026-12-24",
     });
-    expect(listing?.confirmedClaims.join(" ")).toContain(`skill version ${clawHubAudit.version}`);
-    expect(listing?.confirmedClaims.join(" ")).toContain("2026-10-06");
-    expect(listing?.confirmedClaims.join(" ")).toContain("clean / benign");
-    expect(listing?.confirmedClaims.join(" ")).toContain("Outcome: Review");
-    expect(listing?.limitations.join(" ")).toContain("card shows Pass");
-    expect(listing?.limitations.join(" ")).toContain("Critical hardcoded-secret finding");
-    expect(listing?.limitations.join(" ")).toContain("does not embed a secret");
     const claims = listing?.confirmedClaims.join(" ");
-    expect(claims).toContain(clawHubAudit.auditTime);
-    expect(claims).toContain(`SkillSpector reports ${clawHubAudit.skillspector.reportedFindings} findings`);
-    expect(claims).toContain(clawHubAudit.skillspector.severity);
-    expect(claims).toContain(clawHubAudit.skillspector.recommendation);
-    expect(claims).toContain(`VirusTotal reports ${clawHubAudit.virustotal.status}`);
-    expect(claims).toContain(`${clawHubAudit.virustotal.malicious} malicious, ${clawHubAudit.virustotal.suspicious} suspicious and ${clawHubAudit.virustotal.undetected} undetected`);
-    expect(listing?.limitations.join(" ")).toContain(`${clawHubAudit.skillspector.exportedFindings} of ${clawHubAudit.skillspector.reportedFindings} reported finding descriptions`);
-    expect(claims).toContain("requires verified root-password rotation");
-    expect(listing?.limitations.join(" ")).not.toContain("does not explicitly require rotating");
-    expect(listing?.limitations.join(" ")).not.toContain("results are absent");
-    expect(listing?.limitations.join(" ")).toContain("not the npm MCP server");
-    expect(listing?.limitations.join(" ")).toContain("not a security certification");
+    const limitations = listing?.limitations.join(" ");
+    const { version, auditTime, decision, reason, outcome, clawscan, skillspector } = clawHubAudit;
+    expect(listing?.auditHref).toBe(clawHubAudit.source);
+    expect(claims).toContain(`skill version ${version}`);
+    expect(claims).toContain("VDisk compaction");
+    expect(claims).toContain(auditTime);
+    expect(claims).toContain(outcome);
+    expect(claims).toContain(`${clawscan.status} with ${clawscan.confidence} confidence`);
+    expect(claims).toContain(`${decision} (${reason})`);
+    expect(claims).toContain(`SkillSpector reports ${skillspector.reportedFindings} findings`);
+    expect(claims).toContain(skillspector.severity);
+    expect(claims).toContain(skillspector.recommendation);
+    expect(limitations).toContain(`${skillspector.fullyInspected} of ${skillspector.totalComponents} components`);
+    expect(limitations).toContain(`${skillspector.exportedFindings} of the ${skillspector.reportedFindings} findings`);
+    expect(limitations).toContain("certificate verification");
+    expect(limitations).toContain("npm MCP server");
+    expect(`${claims} ${limitations}`).not.toMatch(/VirusTotal|clean \/ benign|hardcoded-secret|card shows Pass/);
   });
 
   it.each([
@@ -693,7 +705,7 @@ describe("local-ydb-toolkit product data", () => {
         purpose,
         featured: false,
         includeInSameAs: false,
-        lastChecked: id === "mcpnav" ? "2026-12-24" : "2026-09-28",
+        lastChecked: id === "agentrank" ? "2026-09-28" : "2026-12-24",
       });
       for (const claim of claims) {
         expect(listing?.confirmedClaims.join(" ")).toContain(claim);
@@ -769,7 +781,7 @@ describe("local-ydb-toolkit product data", () => {
     expect(sameAs).toEqual(featured);
   });
 
-  it("retains the removed Awesome MCP Servers entry as history", () => {
+  it("records the live Awesome MCP Servers repository link", () => {
     const awesomeMcp = MCP_REGISTRY_LINKS.find(
       ({ id }) => id === "awesome-mcp",
     );
@@ -777,12 +789,12 @@ describe("local-ydb-toolkit product data", () => {
     expect(awesomeMcp).toMatchObject({
       label: "Awesome MCP Servers",
       href: PUBLIC_LINKS.awesomeMcpServers,
-      accuracy: "stale",
+      accuracy: "partial",
       purpose: "installation-discovery",
-      lastChecked: "2026-08-21",
+      lastChecked: "2026-12-24",
     });
-    expect(awesomeMcp?.limitations.join(" ")).toContain(
-      "no longer present",
+    expect(awesomeMcp?.confirmedClaims.join(" ")).toContain(
+      "astandrik/local-ydb-toolkit",
     );
   });
 
