@@ -1,6 +1,6 @@
 import { describe, expect, it } from "vitest";
 
-import clawHubAudit from "@/lib/__fixtures__/clawhub-audit-1.0.5.json";
+import clawHubAudit from "@/lib/__fixtures__/clawhub-audit-1.0.6.json";
 import {
   AGENT_BOUNDARIES,
   GUIDE_LINKS,
@@ -421,7 +421,7 @@ describe("local-ydb-toolkit product data", () => {
       forge: "unverified",
       vibehackers: "stale",
       verifymcp: "partial",
-      clawhub: "partial",
+      clawhub: "current",
       "agent-plugins-directory": "unverified",
       tashan: "partial",
       roninforge: "partial",
@@ -593,7 +593,7 @@ describe("local-ydb-toolkit product data", () => {
       auditHref: PUBLIC_LINKS.clawHubAudit,
       category: "audit",
       sourceType: "automated",
-      accuracy: "partial",
+      accuracy: "current",
       purpose: "independent-analysis",
       featured: false,
       includeInSameAs: false,
@@ -604,18 +604,23 @@ describe("local-ydb-toolkit product data", () => {
     const { version, auditTime, decision, outcome, clawscan, skillspector } = clawHubAudit;
     expect(listing?.auditHref).toBe(clawHubAudit.source);
     expect(claims).toContain(`skill version ${version}`);
-    expect(claims).toContain("TLS certificate verification");
+    expect(limitations).toContain("TLS certificate verification");
     expect(claims).toContain(auditTime);
     expect(claims).toContain(`audit shows ${outcome}`);
     expect(claims).toContain(`${clawscan.status} (${clawscan.verdict}) with ${clawscan.confidence} confidence`);
     expect(claims).toContain(`verification API returned ${decision}`);
-    expect(claims).toContain(`SkillSpector reports ${skillspector.reportedFindings} findings`);
-    expect(claims).toContain(skillspector.severity);
-    expect(claims).toContain(skillspector.recommendation);
-    expect(limitations).toContain(`${skillspector.fullyInspected} of ${skillspector.totalComponents} components`);
+    expect(skillspector.coverage).toBe("complete");
+    expect(skillspector.fullyInspected).toBe(skillspector.totalComponents);
+    expect(skillspector.partiallyInspected + skillspector.uninspected).toBe(0);
+    expect(claims).toContain(`SkillSpector ${skillspector.scannerVersion}`);
+    expect(claims).toContain(`${skillspector.fullyInspected} of ${skillspector.totalComponents} files (${skillspector.coveragePercent}%)`);
+    expect(claims).toContain(`reported ${skillspector.reportedFindings} findings`);
+    expect(claims).toContain(`risk score of ${skillspector.score} (${skillspector.severity})`);
+    expect(claims).toContain(`returned ${skillspector.recommendation}`);
     expect(skillspector.exportedFindings).toBe(skillspector.reportedFindings);
-    expect(limitations).toContain("mcp-tool-scenarios.md");
+    expect(skillspector.suppressedFindings).toBe(0);
     expect(limitations).toContain("npm MCP server");
+    expect(`${listing?.status} ${claims} ${limitations}`).not.toMatch(/DO_NOT_INSTALL|8 of 9|1\.0\.5|SkillSpector warnings/);
     expect(`${claims} ${limitations}`).not.toMatch(/security\.status_not_clean|skips certificate verification|VirusTotal|hardcoded-secret/);
   });
 

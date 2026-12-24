@@ -1,7 +1,7 @@
 import type { MetadataRoute } from "next";
 import { describe, expect, it, vi } from "vitest";
 
-import clawHubAudit from "@/lib/__fixtures__/clawhub-audit-1.0.5.json";
+import clawHubAudit from "@/lib/__fixtures__/clawhub-audit-1.0.6.json";
 import { MCP_REGISTRY_LINKS } from "@/lib/product-data";
 
 describe("agent discovery routes", () => {
@@ -302,7 +302,8 @@ describe("agent discovery routes", () => {
         confirmedClaims: expect.arrayContaining([
           expect.stringContaining(`skill version ${clawHubAudit.version}`),
           expect.stringContaining(clawHubAudit.auditTime),
-          expect.stringContaining(clawHubAudit.skillspector.recommendation),
+          expect.stringContaining(`returned ${clawHubAudit.skillspector.recommendation}`),
+          expect.stringContaining(`reported ${clawHubAudit.skillspector.reportedFindings} findings`),
           expect.stringContaining(`verification API returned ${clawHubAudit.decision}`),
         ]),
       }),
