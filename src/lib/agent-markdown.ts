@@ -92,6 +92,7 @@ Current reviewed toolkit snapshot: ${TOOLKIT_RELEASE.package} ${TOOLKIT_RELEASE.
 - Generate, validate, and apply YDB table DDL with explicit confirmation.
 - Harden local YDB native auth while keeping password files local.
 - Plan LogoBlobs compaction for one VDisk with \`local_ydb_compact_vdisk\`. Submit only with the reviewed \`planId\` and \`confirm: true\`.
+- For SSH with port 8765 unpublished, set \`network\` to the container's only Docker network and \`monitoringBaseUrl\` to \`http://<static-private-ip>:8765\`. The IPv4 address must match Docker IPAM. Review a new plan after reconnecting the network.
 - List dumps, dump or restore tenant-relative paths, inspect storage placement, and upgrade local-ydb images.
 
 ## Primary install

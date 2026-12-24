@@ -222,7 +222,7 @@ describe("agent discovery routes", () => {
 
     expect(body.toolkitRelease).toEqual({
       package: "@astandrik/local-ydb-mcp",
-      version: "0.20.0",
+      version: "0.21.0",
       toolCount: 40,
       checkedAt: "2026-12-24",
     });

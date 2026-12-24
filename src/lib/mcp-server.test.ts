@@ -13,12 +13,12 @@ describe("read-only promo MCP tools", () => {
     });
     expect(result.structuredContent.toolkitRelease).toEqual({
       package: "@astandrik/local-ydb-mcp",
-      version: "0.20.0",
+      version: "0.21.0",
       toolCount: 40,
       checkedAt: "2026-12-24",
     });
     expect(result.content[0]?.text).toContain("Docker-based local-ydb");
-    expect(result.content[0]?.text).toContain("0.20.0 with 40 tools");
+    expect(result.content[0]?.text).toContain("0.21.0 with 40 tools");
   });
 
   it("returns all compatible install options including the repository Agent Plugin", async () => {

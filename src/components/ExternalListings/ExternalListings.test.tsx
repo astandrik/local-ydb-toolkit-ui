@@ -45,7 +45,7 @@ describe("homepage and external listing pages", () => {
   it("uses a neutral local target badge instead of the official YDB wordmark", () => {
     const html = renderToStaticMarkup(<PromoPage />);
 
-    expect(html).toContain("0.20.0 · 40 tools");
+    expect(html).toContain("0.21.0 · 40 tools");
     expect(html).toContain("Local YDB target");
     expect(html).toContain("Docker target stays on your machine");
     expect(html).not.toContain("/assets/ydb-icon.svg");
@@ -98,7 +98,7 @@ describe("homepage and external listing pages", () => {
       "codex plugin marketplace add astandrik/local-ydb-toolkit --ref main\n" +
         "codex plugin add local-ydb-toolkit@local-ydb-toolkit",
     );
-    expect(html).toContain("0.1.10");
+    expect(html).toContain("0.1.11");
     expect(html).toContain("Node.js 20.19+");
     expect(html).toContain("absolute configPath");
     expect(html).not.toContain(
