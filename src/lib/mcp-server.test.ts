@@ -13,12 +13,12 @@ describe("read-only promo MCP tools", () => {
     });
     expect(result.structuredContent.toolkitRelease).toEqual({
       package: "@astandrik/local-ydb-mcp",
-      version: "0.21.0",
+      version: "0.21.1",
       toolCount: 40,
-      checkedAt: "2026-12-24",
+      checkedAt: "2026-12-25",
     });
     expect(result.content[0]?.text).toContain("Docker-based local-ydb");
-    expect(result.content[0]?.text).toContain("0.21.0 with 40 tools");
+    expect(result.content[0]?.text).toContain("0.21.1 with 40 tools");
   });
 
   it("returns all compatible install options including the repository Agent Plugin", async () => {
@@ -46,6 +46,8 @@ describe("read-only promo MCP tools", () => {
       "codex plugin marketplace add astandrik/local-ydb-toolkit --ref main\n" +
         "codex plugin add local-ydb-toolkit@local-ydb-toolkit",
     );
+    expect(installOptions.at(-1)?.description).toContain("Plugin 0.1.12");
+    expect(installOptions.at(-1)?.description).toContain("MCP 0.21.1");
     expect(installOptions.at(-1)?.description).toContain("Node.js 20.19+");
     expect(installOptions.at(-1)?.configSnippet).toContain(
       "has not been published",
@@ -168,7 +170,7 @@ describe("read-only promo MCP tools", () => {
           includeInSameAs: true,
           confirmedClaims: expect.any(Array),
           limitations: expect.any(Array),
-          lastChecked: "2026-12-24",
+          lastChecked: "2026-12-25",
           note: expect.any(String),
         }),
         expect.objectContaining({
@@ -192,7 +194,7 @@ describe("read-only promo MCP tools", () => {
         expect.objectContaining({
           id: "verifymcp",
           href: "https://verifymcp.io/servers/astandrik-local-ydb-mcp/astandrik-local-ydb-mcp",
-          lastChecked: "2026-12-24",
+          lastChecked: "2026-12-25",
         }),
         expect.objectContaining({
           id: "agent-plugins-directory",
@@ -212,7 +214,7 @@ describe("read-only promo MCP tools", () => {
         expect.objectContaining({
           id: "mcpnav",
           href: "https://mcpnav.net/server/local-ydb-mcp/",
-          lastChecked: "2026-12-24",
+          lastChecked: "2026-12-25",
         }),
         expect.objectContaining({
           id: "agentrank",

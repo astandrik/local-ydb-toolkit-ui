@@ -1,5 +1,6 @@
 import { ContentPage } from "@/components/ContentPage/ContentPage";
 import { withBasePath } from "@/lib/base-path";
+import { NODE_REMOVAL_GUIDANCE, VIEWER_LOGIN_GUIDANCE } from "@/lib/product-data";
 
 export const metadata = {
   title: "Local database deployment automation with local-ydb-toolkit",
@@ -29,6 +30,8 @@ export default function LocalDatabaseDeploymentAutomationPage() {
           title: "Safety model",
           body: [
             "Read-only diagnostics establish the current state before any planned mutation. Plans include command shape, risk, rollback, and verification so the user can review the exact effect.",
+            VIEWER_LOGIN_GUIDANCE,
+            NODE_REMOVAL_GUIDANCE,
             "Auth hardening runs a compatibility preflight and recreates configured dynamic nodes. Storage reduction and upgrades preserve exact one-off node ports and stop if a required node definition is incomplete.",
             "local_ydb_pull_status.progressPercent is monotonic layer-based progress: 0-99 while running, 100 after success, and the last value after an error. It is not byte progress.",
             "Private config paths, SSH settings, password files, and database credentials stay in the local MCP client, shell, CI runner, or SSH target.",

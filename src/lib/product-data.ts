@@ -209,7 +209,7 @@ export const PROJECTS_USING_LOCAL_YDB: ProjectUsingLocalYdb[] = [
 ];
 
 const MCP_REGISTRY_REVIEW_DATE = "2026-08-21";
-const CURRENT_TOOLKIT_VERSION = "0.21.0";
+const CURRENT_TOOLKIT_VERSION = "0.21.1";
 
 function reviewedRegistryLink(
   link: Omit<McpRegistryLink, "lastChecked" | "note"> & {
@@ -282,7 +282,7 @@ export const MCP_REGISTRY_LINKS: McpRegistryLink[] = [
     ],
     featured: true,
     includeInSameAs: true,
-    lastChecked: "2026-12-24",
+    lastChecked: "2026-12-25",
   }),
   reviewedRegistryLink({
     id: "modelscope",
@@ -348,7 +348,7 @@ export const MCP_REGISTRY_LINKS: McpRegistryLink[] = [
     ],
     featured: true,
     includeInSameAs: true,
-    lastChecked: "2026-12-24",
+    lastChecked: "2026-12-25",
   }),
   reviewedRegistryLink({
     id: "serverdex",
@@ -362,16 +362,16 @@ export const MCP_REGISTRY_LINKS: McpRegistryLink[] = [
     purpose: "installation-discovery",
     userValue: "Compare setup links for Cursor and VS Code with commands for Claude Code and Codex.",
     confirmedClaims: [
-      "The examples run @astandrik/local-ydb-mcp@0.20.0 with npx and set LOCAL_YDB_MCP_CONTENT_FORMAT to json.",
+      "The examples run @astandrik/local-ydb-mcp@0.21.0 with npx and set LOCAL_YDB_MCP_CONTENT_FORMAT to json.",
       "The page links to the toolkit repository and the Official MCP Registry.",
     ],
     limitations: [
-      "The examples pin an older release. npm and the Official MCP Registry already listed 0.21.0 when checked.",
+      `The examples pin an older release. For the viewer and node removal fixes, install ${CURRENT_TOOLKIT_VERSION} from npm.`,
       "The sample configuration omits the optional LOCAL_YDB_TOOLKIT_CONFIG path.",
     ],
     featured: true,
     includeInSameAs: true,
-    lastChecked: "2026-12-24",
+    lastChecked: "2026-12-25",
   }),
   reviewedRegistryLink({
     id: "curated-mcp",
@@ -405,14 +405,14 @@ export const MCP_REGISTRY_LINKS: McpRegistryLink[] = [
     purpose: "independent-analysis",
     userValue: "Review a categorized overview of what the server can operate.",
     confirmedClaims: [
-      "The mirrored README lists 40 tools including local_ydb_compact_vdisk and shows plugin 0.1.11 with MCP 0.21.0.",
+      "The mirrored README lists 40 tools including local_ydb_compact_vdisk and shows plugin 0.1.12 with MCP 0.21.1.",
     ],
     limitations: [
       "The README describes the release. It does not show which tools Glama has run.",
     ],
     featured: false,
     includeInSameAs: false,
-    lastChecked: "2026-12-24",
+    lastChecked: "2026-12-25",
   }),
   reviewedRegistryLink({
     id: "wmcp",
@@ -433,7 +433,7 @@ export const MCP_REGISTRY_LINKS: McpRegistryLink[] = [
     ],
     featured: false,
     includeInSameAs: false,
-    lastChecked: "2026-12-24",
+    lastChecked: "2026-12-25",
   }),
   reviewedRegistryLink({
     id: "mcp-sentinel",
@@ -497,28 +497,28 @@ export const MCP_REGISTRY_LINKS: McpRegistryLink[] = [
     ],
     featured: false,
     includeInSameAs: false,
-    lastChecked: "2026-12-24",
+    lastChecked: "2026-12-25",
   }),
   reviewedRegistryLink({
     id: "mcp-toplist",
     label: "MCP Toplist",
     href: PUBLIC_LINKS.mcpToplist,
     category: "directory",
-    status: "version history through 0.20.0",
+    status: "version history through 0.21.0",
     description: "Tracked release history and install metadata for the official server ID.",
     sourceType: "automated",
     accuracy: "stale",
     purpose: "version-metadata",
     userValue: "Check publication dates for the official server ID.",
     confirmedClaims: [
-      "The page links the canonical repository and lists 0.20.0 as published on 2026-12-23.",
+      "The page links the canonical repository and lists 0.21.0 as published on 2026-12-24.",
     ],
     limitations: [
-      "The version history did not yet include 0.21.0 when checked. The directory has not verified the tool list or operational behavior.",
+      "The version history did not yet include 0.21.1 when checked. The directory has not verified the tool list or operational behavior.",
     ],
     featured: false,
     includeInSameAs: false,
-    lastChecked: "2026-12-24",
+    lastChecked: "2026-12-25",
   }),
   reviewedRegistryLink({
     id: "claude-code-marketplaces",
@@ -741,7 +741,7 @@ export const MCP_REGISTRY_LINKS: McpRegistryLink[] = [
     ],
     featured: false,
     includeInSameAs: false,
-    lastChecked: "2026-12-24",
+    lastChecked: "2026-12-25",
   }),
   reviewedRegistryLink({
     id: "unyly",
@@ -837,13 +837,13 @@ export const MCP_REGISTRY_LINKS: McpRegistryLink[] = [
       "The scan page reports that VerifyMCP analyzed version 0.20.0 on 2026-12-24 and verified its build provenance.",
     ],
     limitations: [
-      "The report still lists 39 tools and marks the schema capture as incomplete. It does not confirm the runtime behavior of 0.21.0.",
+      "The JSON tool list is empty. VerifyMCP has no sandbox schema capture for this version. The report does not verify MCP 0.21.1.",
       "VerifyMCP is beta and its findings are bounded automatic checks.",
       "The scan does not verify operational safety on a configured Docker/YDB deployment.",
     ],
     featured: false,
     includeInSameAs: false,
-    lastChecked: "2026-12-24",
+    lastChecked: "2026-12-25",
   }),
   reviewedRegistryLink({
     id: "clawhub",
@@ -982,7 +982,7 @@ export const MCP_REGISTRY_LINKS: McpRegistryLink[] = [
     ],
     featured: false,
     includeInSameAs: false,
-    lastChecked: "2026-12-24",
+    lastChecked: "2026-12-25",
   }),
   reviewedRegistryLink({
     id: "agentrank",
@@ -1093,8 +1093,14 @@ export const TOOLKIT_RELEASE = {
   package: "@astandrik/local-ydb-mcp",
   version: CURRENT_TOOLKIT_VERSION,
   toolCount: 40,
-  checkedAt: "2026-12-24",
+  checkedAt: "2026-12-25",
 } as const;
+
+export const VIEWER_LOGIN_GUIDANCE =
+  "For viewerGet login, use HTTPS. HTTP is allowed only on 127.0.0.1 or ::1 of the target host, including the remote host for SSH profiles. The client rejects port 0 and requires exactly one nonempty ydb_session_id for the requested path.";
+
+export const NODE_REMOVAL_GUIDANCE =
+  "The toolkit checks all selected IC ports before removing any node. After each removal, a valid, nonempty node list must confirm the port is absent. If verification fails, the batch stops. Inspect the remaining nodes before retrying. Earlier removals are not rolled back.";
 
 export const AGENT_BOUNDARIES = {
   remotePromoMcp:
@@ -1162,7 +1168,7 @@ codex plugin add local-ydb-toolkit@local-ydb-toolkit`,
     configSnippet:
       "To update an existing installation, run codex plugin marketplace upgrade local-ydb-toolkit. Start a new Codex session after installation. This repository marketplace plugin is separate from the public OpenAI skills-only submission, which has not been published.",
     description:
-      `Plugin 0.1.11 bundles the local-ydb skill with MCP ${CURRENT_TOOLKIT_VERSION}. Requires Node.js 20.19+ and npm. Use an absolute configPath or LOCAL_YDB_TOOLKIT_CONFIG because MCP starts from the plugin root.`,
+      `Plugin 0.1.12 bundles the local-ydb skill with MCP ${CURRENT_TOOLKIT_VERSION}. Requires Node.js 20.19+ and npm. Use an absolute configPath or LOCAL_YDB_TOOLKIT_CONFIG because MCP starts from the plugin root.`,
   },
 ];
 
@@ -1241,7 +1247,7 @@ export const WORKFLOWS: Workflow[] = [
     id: "dynamic-nodes",
     title: "Dynamic nodes",
     description:
-      "Add or remove one-off nodes above the configured dynamicNodeCount; explicitly removing a configured suffix creates drift that restart or bootstrap restores.",
+      `Add or remove one-off nodes above dynamicNodeCount. Restart or bootstrap restores a removed configured suffix. ${NODE_REMOVAL_GUIDANCE}`,
     tools: [
       "local_ydb_add_dynamic_nodes",
       "local_ydb_remove_dynamic_nodes",
