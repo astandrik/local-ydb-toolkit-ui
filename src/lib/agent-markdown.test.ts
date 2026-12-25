@@ -25,6 +25,22 @@ import clawHubAudit from "@/lib/__fixtures__/clawhub-audit-1.0.7.json";
 import { MCP_REGISTRY_LINKS, PUBLIC_LINKS } from "@/lib/product-data";
 
 describe("agent-readable markdown", () => {
+  it("distinguishes viewer login from VDisk monitoring and explains failed removals", () => {
+    for (const body of [buildAuthMarkdown(), buildLlmsText(), buildLlmsFullText()]) {
+      expect(body).toContain("viewerGet");
+      expect(body).toContain("HTTPS");
+      expect(body).toContain("127.0.0.1");
+      expect(body).toContain("::1");
+      expect(body).toContain("ydb_session_id");
+      expect(body).toContain("VDisk");
+      expect(body).toContain("unencrypted HTTP");
+    }
+    const guide = buildLocalDatabaseDeploymentAutomationGuideMarkdown();
+    expect(guide).toContain("port 0");
+    expect(guide).toContain("nonempty node list");
+    expect(guide).toContain("before retrying");
+  });
+
   it("links to Context7 from the agent documentation indexes", () => {
     for (const body of [
       buildLlmsText(),
@@ -56,7 +72,7 @@ describe("agent-readable markdown", () => {
     expect(body).toContain("/docs/webhooks");
     expect(body).toContain("/guides");
     expect(body).toContain("@astandrik/local-ydb-mcp@latest");
-    expect(body).toContain("0.21.0, 40 tools");
+    expect(body).toContain("0.21.1, 40 tools");
     expect(body).toContain("monitoringBaseUrl");
     expect(body).toContain(`[Security policy](${PUBLIC_LINKS.security})`);
     expect(body).toContain("confirm: true");

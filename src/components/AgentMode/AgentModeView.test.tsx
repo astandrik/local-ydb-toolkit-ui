@@ -13,10 +13,10 @@ describe("homepage agent mode", () => {
     expect(html).toContain("Authentication");
     expect(html).toContain("LOCAL_YDB_TOOLKIT_CONFIG");
     expect(html).toContain("confirm: true");
-    expect(html).toContain("0.21.0");
+    expect(html).toContain("0.21.1");
     expect(html).toContain("40 tools");
     expect(html).toContain(
-      "Reviewed toolkit snapshot: @astandrik/local-ydb-mcp 0.21.0, 40 tools, checked 2026-12-24.",
+      "Reviewed toolkit snapshot: @astandrik/local-ydb-mcp 0.21.1, 40 tools, checked 2026-12-25.",
     );
     expect(html).toContain("dynamicNodeCount");
     expect(html).toContain("0-99 while running");

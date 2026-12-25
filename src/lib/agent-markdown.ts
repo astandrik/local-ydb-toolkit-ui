@@ -8,8 +8,10 @@ import {
   MCP_LISTING_CONTEXT,
   MCP_LISTING_PURPOSES,
   MCP_REGISTRY_LINKS,
+  NODE_REMOVAL_GUIDANCE,
   PUBLIC_LINKS,
   TOOLKIT_RELEASE,
+  VIEWER_LOGIN_GUIDANCE,
   WORKFLOWS,
   getAgentRoutingGuidance,
   getInstallOption,
@@ -18,6 +20,8 @@ import {
 const MCP_NPX_INSTALL = getInstallOption("mcp-npx");
 const GITHUB_ACTION_INSTALL = getInstallOption("github-action");
 const CODEX_PLUGIN_INSTALL = getInstallOption("codex-plugin");
+const VDISK_MONITORING_GUIDANCE =
+  "VDisk compaction uses a separate monitoring client. Even a plan can send a password over unencrypted HTTP to a private Docker address. Confirm the network and endpoint are trusted before planning.";
 
 function formatFeaturedListings(): string {
   const listings = MCP_REGISTRY_LINKS.filter((link) => link.featured).map(
@@ -92,7 +96,9 @@ Current reviewed toolkit snapshot: ${TOOLKIT_RELEASE.package} ${TOOLKIT_RELEASE.
 - Generate, validate, and apply YDB table DDL with explicit confirmation.
 - Harden local YDB native auth while keeping password files local.
 - Plan LogoBlobs compaction for one VDisk with \`local_ydb_compact_vdisk\`. Submit only with the reviewed \`planId\` and \`confirm: true\`.
-- For SSH with port 8765 unpublished, set \`network\` to the container's only Docker network and \`monitoringBaseUrl\` to \`http://<static-private-ip>:8765\`. The IPv4 address must match Docker IPAM. Review a new plan after reconnecting the network.
+- ${VIEWER_LOGIN_GUIDANCE}
+- ${VDISK_MONITORING_GUIDANCE}
+- For VDisk compaction over SSH with port 8765 unpublished, set \`network\` to the container's only Docker network and \`monitoringBaseUrl\` to \`http://<static-private-ip>:8765\`. The IPv4 address must match Docker IPAM. Review a new plan after reconnecting the network.
 - List dumps, dump or restore tenant-relative paths, inspect storage placement, and upgrade local-ydb images.
 
 ## Primary install
@@ -224,6 +230,10 @@ The remote promo MCP is read-only. It is an agent-friendly discovery and documen
 ## Authentication
 
 Public docs, JSON endpoints, OpenAPI, and the hosted promo MCP do not require authentication. Local operations use the user's MCP client configuration. Set \`LOCAL_YDB_TOOLKIT_CONFIG\` to an absolute path to \`local-ydb.config.json\`, or pass an absolute per-tool \`configPath\` where supported. Explicit missing, unreadable, oversized, or invalid files fail closed instead of using defaults. Auth-enabled profiles may reference \`rootPasswordFile\`, \`authConfigPath\`, and \`dynamicNodeAuthTokenFile\`; those files stay on the user's local or SSH target host.
+
+${VIEWER_LOGIN_GUIDANCE}
+
+${VDISK_MONITORING_GUIDANCE}
 
 OAuth and browser account flows are not part of v1.
 
@@ -410,6 +420,10 @@ Auth-enabled profiles can reference these local file paths:
 ## 5. Use credential
 
 Use credentials only from the local MCP process, local shell, CI runner, or SSH target. Do not paste password values into prompts. Mutating tools remain plan-first and require \`confirm: true\`; a missing \`confirm: true\` returns the planned command, rollback, and verification instead of executing changes.
+
+${VIEWER_LOGIN_GUIDANCE} A viewer read can follow one HTTP 307 to a numeric node on the same origin with the same endpoint and query. Login redirects are rejected.
+
+${VDISK_MONITORING_GUIDANCE}
 
 ## 6. Errors
 
@@ -692,6 +706,8 @@ local database deployment automation for YDB is different from generic schema mi
 - Do not invent profile names, hosts, tenant paths, password files, or backup locations.
 - Keep private paths and credentials inside the user's local MCP process or CI runner.
 - Prefer read-only diagnostics before any bootstrap, auth, storage, or upgrade step.
+- ${VIEWER_LOGIN_GUIDANCE}
+- ${NODE_REMOVAL_GUIDANCE}
 - Auth hardening runs a compatibility preflight and recreates configured dynamic nodes.
 - Storage reduction and upgrades preserve exact one-off node ports and stop if any required node definition is incomplete.
 - \`local_ydb_pull_status.progressPercent\` is monotonic layer-based progress: 0-99 while running, 100 after success, and the last value after an error. It is not byte progress.

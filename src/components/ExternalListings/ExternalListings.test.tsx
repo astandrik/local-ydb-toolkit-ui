@@ -45,7 +45,7 @@ describe("homepage and external listing pages", () => {
   it("uses a neutral local target badge instead of the official YDB wordmark", () => {
     const html = renderToStaticMarkup(<PromoPage />);
 
-    expect(html).toContain("0.21.0 · 40 tools");
+    expect(html).toContain("0.21.1 · 40 tools");
     expect(html).toContain("Local YDB target");
     expect(html).toContain("Docker target stays on your machine");
     expect(html).not.toContain("/assets/ydb-icon.svg");
@@ -69,7 +69,7 @@ describe("homepage and external listing pages", () => {
       expect(cards).toHaveLength(2);
       const card = cards[1].split("</article>")[0];
       expect(card).toContain("<h3>Serverdex</h3>");
-      expect(card).toContain('<time dateTime="2026-12-24">2026-12-24</time>');
+      expect(card).toContain('<time dateTime="2026-12-25">2026-12-25</time>');
       expect(card).toContain(href);
       expect(card).not.toMatch(/\b(nofollow|sponsored|ugc)\b/i);
       expect(html.split(href)).toHaveLength(2);
@@ -81,6 +81,7 @@ describe("homepage and external listing pages", () => {
 
     expect(html).toContain("dynamicNodeCount");
     expect(html).toContain("one-off nodes");
+    expect(html).toContain("nonempty node list");
     expect(html).toContain("local_ydb_compact_vdisk");
     expect(html).toContain("0-99 while running");
     expect(html).toContain("not byte progress");
@@ -98,7 +99,7 @@ describe("homepage and external listing pages", () => {
       "codex plugin marketplace add astandrik/local-ydb-toolkit --ref main\n" +
         "codex plugin add local-ydb-toolkit@local-ydb-toolkit",
     );
-    expect(html).toContain("0.1.11");
+    expect(html).toContain("0.1.12");
     expect(html).toContain("Node.js 20.19+");
     expect(html).toContain("absolute configPath");
     expect(html).not.toContain(
